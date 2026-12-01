@@ -122,6 +122,16 @@ def get_support_case(case_id: str, path: Path = DATABASE_PATH) -> dict[str, str]
     return result
 
 
+def get_customer_name(customer_id: str, path: Path = DATABASE_PATH) -> str | None:
+    """Return only a customer's name; contract values stay with Finance."""
+
+    with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as connection:
+        row = connection.execute(
+            "SELECT name FROM customers WHERE customer_id = ?", (customer_id,)
+        ).fetchone()
+    return row[0] if row else None
+
+
 if __name__ == "__main__":
     initialize_database()
     print(f"Created {DATABASE_PATH}")

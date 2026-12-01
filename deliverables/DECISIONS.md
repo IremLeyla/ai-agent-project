@@ -88,3 +88,17 @@ Record meaningful product and architecture decisions, not every small edit.
   - **IDs:** live issue numbers (GH-1 to GH-4) differ from the local export (GH-131, GH-142, GH-149), so EVAL-012 is checked against the live IDs when live and the local IDs in fallback.
   - The retrieval comparison and tests stay on local data for reproducibility. The interface (Phase 7) must display the GitHub status (`live` or `local_fallback` with its reason).
 - **Status:** Accepted
+
+### Decision: Five narrow tools and an approval-gated customer correction email
+
+- **Phase:** 6 – Tools and agent (tools built before the agent so each can be verified without a model)
+- **Context:** The agent needs bounded access to company knowledge. Maya's workflow ends with telling a customer about a change (e.g. the Atlas date), which must never happen without her explicit approval.
+- **Options considered:** For the action: a customer correction email vs. a Finance refund-approval request (the team chose the email). For tools: one broad search tool vs. narrow tools per source; free SQL vs. a case-ID lookup; letting the model pass the employee identity vs. fixing it in the application.
+- **Coding-agent contribution:** Built `search_company_knowledge`, `search_work_items`, `get_support_case`, `compare_sources`, and `propose_customer_email` (`src/company_assistant/tools/`), interface-only approve/edit/reject functions with an audit log, citation verification that also covers database records, and 25 tests with normal, denied, empty, and failure inputs.
+- **Evidence reviewed:** 50 automated tests pass, including EVAL-004 (CASE-481 open, owned by Maya Chen), EVAL-008 (database unavailable → controlled error, no invented status), forbidden IDs reported exactly like unknown IDs, and the full proposed → approved → executed / edited → rejected / failed sequences.
+- **Decision and owner:** Owner: project team.
+  - The employee identity is fixed by the application; no tool accepts an employee or role argument.
+  - Support cases are visible to Customer Success and Finance only; the lookup never returns contract values.
+  - The customer email can only go to external addresses that already appear in customer emails the employee may see, must cite permitted sources, and is executed (simulated, local outbox) only after the requesting employee approves it in a separate interface step. Approve, edit, and reject are not agent tools.
+- **Consequences or follow-up:** Phase 6 connects these tools to one LangChain agent with Groq; Phase 7 adds the approval buttons to Streamlit and an approval endpoint to FastAPI. `compare_sources` detects differing dates and EUR amounts mechanically; deciding which statement is correct remains the agent's job, guided by the authority rule.
+- **Status:** Accepted

@@ -118,9 +118,9 @@ Use `Pass`, `Partial`, or `Fail`. Do not omit a supplied case because it is diff
 - **Live GitHub connector and fallback:** On 2026-12-01 the product loaded 4 live issues (GH-1 to GH-4) with mode `live`. As Maya, "Will customers see the Atlas migration date in the portal?" returned live issue GH-4 first; Maya saw only the `customer-facing` issues (GH-3, GH-4), while Leo saw all four. With a non-existent repository configured, the status switched to `local_fallback` with the reason "Repository … was not found or is private. Showing saved local data, not live data." and the local issues (GH-131, GH-142, GH-149) were used. Automated tests (`tests/test_github_live.py`) simulate pagination, pull-request filtering, 404, 401, rate limit, HTTP 502, network failure, and an invalid repository name, and confirm the token never appears in records or error messages.
 - **Changed record reflected in the index:**
 - **Deleted record removed from the index:**
-- **Approved action:**
-- **Rejected action:**
-- **Failed action:**
+- **Approved action:** Tool-level test (2026-12-01): Maya's correction email to `operations@acmefreight.example`, citing DOC-ATLAS-403 and EMAIL-ACME-302, stayed `pending_approval` with no outbox file until Maya approved it; approval rechecked identity, recipient, and citations, then wrote it to the local outbox (simulated send). Audit: proposed → approved → executed. A second approval was refused. Agent-driven demo pending (Phase 6).
+- **Rejected action:** Tool-level test: an edited draft stayed pending; rejecting it cancelled it with nothing sent. Audit: proposed → edited → rejected. Omar could not approve Maya's draft (refused and audited).
+- **Failed action:** Tool-level test: when the outbox could not be written, the action ended as `failed` and the failure was audited. Drafts to unknown recipients (e.g. `attacker@evil.example`) or citing forbidden sources (DOC-HR-001) are refused before a proposal exists.
 - **Feedback collected and resulting decision:**
 - **Container startup evidence:**
 
