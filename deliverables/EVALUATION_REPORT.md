@@ -6,7 +6,7 @@
 - **Version or commit:**
 - **Model and configuration:**
 - **Embedding model:** `sentence-transformers/all-mpnet-base-v2` (local Hugging Face model, 768 dimensions, cosine similarity), stored in Qdrant local mode under `data/index/`
-- **Live GitHub source or local fallback:** Local export only so far (Phase 4 scheduled after the mandatory phases)
+- **Live GitHub source or local fallback:** Live public repository [`IremLeyla/northstar-atlas-issues`](https://github.com/IremLeyla/northstar-atlas-issues) (4 fictional issues), with the local export as fallback. The retrieval comparison uses the local export so results stay reproducible.
 - **Evaluation date:**
 
 ## Baseline Results (Phase 3: Lexical Starter)
@@ -115,7 +115,7 @@ Use `Pass`, `Partial`, or `Fail`. Do not omit a supplied case because it is diff
 
 ## Product and Operational Evidence
 
-- **Live GitHub connector and fallback:**
+- **Live GitHub connector and fallback:** On 2026-12-01 the product loaded 4 live issues (GH-1 to GH-4) with mode `live`. As Maya, "Will customers see the Atlas migration date in the portal?" returned live issue GH-4 first; Maya saw only the `customer-facing` issues (GH-3, GH-4), while Leo saw all four. With a non-existent repository configured, the status switched to `local_fallback` with the reason "Repository … was not found or is private. Showing saved local data, not live data." and the local issues (GH-131, GH-142, GH-149) were used. Automated tests (`tests/test_github_live.py`) simulate pagination, pull-request filtering, 404, 401, rate limit, HTTP 502, network failure, and an invalid repository name, and confirm the token never appears in records or error messages.
 - **Changed record reflected in the index:**
 - **Deleted record removed from the index:**
 - **Approved action:**

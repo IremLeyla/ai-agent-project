@@ -73,3 +73,18 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Use hybrid retrieval with paragraph chunks and archived records ranked last as the product default. Keep lexical and semantic modes for comparison only. Owner: project team.
 - **Consequences or follow-up:** Abstention and conflict handling (e.g. Maya's incorrect EUR 5,000 Slack message) move to the Phase 6 agent and its source-comparison tool. The evaluation set is small and the held-out questions were written with knowledge of the corpus; re-run the comparison when sources or questions change.
 - **Status:** Accepted
+
+### Decision: Live GitHub source with label-based access and local fallback
+
+- **Phase:** 4 – Connect one live GitHub repository (optional per coach; done after Phase 5 because the team was ahead of schedule)
+- **Context:** The course asks for one live, read-only source with a local fallback. GitHub issues carry no Northstar role metadata, and a token that lets the system read a repository does not mean every employee may see every issue.
+- **Options considered:** A public vs. a private repository (private needs a fine-grained read-only token); the large GitHub SDK vs. a few REST calls with `httpx`; deriving roles from labels vs. a separate role mapping file vs. giving every role every issue.
+- **Coding-agent contribution:** Created the public fictional repository `IremLeyla/northstar-atlas-issues` with 4 issues and labels (with the team's approval), built `connectors/github_live.py` (pagination via `Link` headers, pull-request filtering, controlled errors, label-based roles, fallback status), added `httpx` as a direct dependency, and wrote 10 simulated-API tests.
+- **Evidence reviewed:** Live run returned 4 issues in `live` mode; Maya saw only GH-3 and GH-4; a missing repository produced `local_fallback` with a visible reason; 25 automated tests pass.
+- **Decision and owner:** Use a public repository (no token needed, nothing private exposed). Roles come from labels: Engineering and Finance see all issues, Customer Success also sees `customer-facing` issues, People Operations sees none. When live access fails, use the local export and tell the user. Owner: project team.
+- **Consequences or follow-up:**
+  - **Rate limit:** unauthenticated requests are limited by GitHub to 60 per hour per IP address. One sync uses one request per 100 issues, which is enough for a demo; a token would raise the limit if needed.
+  - **Token boundary:** if a token is ever used, it lives only in the git-ignored `.env` and is never placed in records, prompts, traces, or error messages (tested).
+  - **IDs:** live issue numbers (GH-1 to GH-4) differ from the local export (GH-131, GH-142, GH-149), so EVAL-012 is checked against the live IDs when live and the local IDs in fallback.
+  - The retrieval comparison and tests stay on local data for reproducibility. The interface (Phase 7) must display the GitHub status (`live` or `local_fallback` with its reason).
+- **Status:** Accepted
