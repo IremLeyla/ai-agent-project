@@ -40,3 +40,6 @@ Thumbs.db
 # Heavy design sources
 *.drawio
 *.psd
+
+# Personal study notes (keep local)
+notes.md

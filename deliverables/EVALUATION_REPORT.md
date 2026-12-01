@@ -39,7 +39,7 @@
 - **Malformed-record tests:** 8 of 9 fail visibly with an error: missing roles, empty roles, unknown role, missing source ID (Slack); missing access roles, missing date (email); missing roles, unknown confidentiality (document).
 - **Silent failure found:** a record that reuses another record's source ID loads without any error. This would make citations ambiguous and could let an index update overwrite the wrong record. Add a duplicate-ID check before building the managed index (file 04).
 - **Minor:** an email without `X-Occurred-At` fails with `Invalid isoformat string: 'None'`, which does not name the file.
-- **Access-matrix gap:** Leo (`engineering`) can still retrieve EMAIL-ACME-301/302 because the fixture metadata allows it. This conflicts with the accepted decision to deny Engineering customer communications (see `DECISIONS.md`).
+- **Access-matrix gap (resolved):** Leo (`engineering`) can retrieve EMAIL-ACME-301/302 because the fixture metadata allows it. This conflicted with the original decision to deny Engineering customer communications; the team revised the decision to allow customer emails for Engineering (see `DECISIONS.md`).
 - **Existing tests:** 6 passed.
 
 ## Thresholds Set Before Final Evaluation

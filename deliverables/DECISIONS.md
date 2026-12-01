@@ -50,4 +50,15 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Evidence reviewed:** Allowed roles in the email and Slack exports; expected sources in `data/evaluation/cases.json`; DOC-ATLAS-403 already gives Engineering the release plan.
 - **Decision and owner:** Deny. Engineers work from the release plan and GitHub issues and do not need customer correspondence. Owner: project team.
 - **Consequences or follow-up:** This is stricter than the fixture metadata. Before building retrieval, decide whether to update the role metadata on customer communications or enforce the rule in the permission layer, and add a test confirming Leo cannot retrieve EMAIL-ACME-301/302.
+- **Status:** Revised (see "Engineering may read customer emails" below)
+
+### Decision: Engineering may read customer emails (revises the previous decision)
+
+- **Phase:** 3 – Establish a deterministic baseline
+- **Context:** The connector audit showed that the fixture metadata already allows `engineering` to read EMAIL-ACME-301 and EMAIL-ACME-302, so the earlier "deny" decision would require changing source metadata and adding enforcement.
+- **Options considered:** Keep the stricter deny rule and change the metadata, or accept the fixture's access rules for customer emails.
+- **Coding-agent contribution:** Ran the connector audit, listed which records each profile can see, and confirmed that no Maya case depends on Engineering's access to customer emails.
+- **Evidence reviewed:** Connector audit in `EVALUATION_REPORT.md`; allowed roles on the Acme emails; expected sources in `data/evaluation/cases.json`.
+- **Decision and owner:** Allow Engineering to read customer emails. Customer emails are `internal`, not `restricted`, and knowing what was promised helps engineers understand why a release date matters to the customer. The customer-operations Slack channel (SLACK-CX-201) stays Customer Success and Finance only. Owner: project team.
+- **Consequences or follow-up:** The access matrix now matches the fixture metadata, so no connector or metadata change is needed. Maya's experience is unaffected.
 - **Status:** Accepted
