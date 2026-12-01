@@ -14,3 +14,40 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:**
 - **Consequences or follow-up:**
 - **Status:** Accepted, revised, or rejected
+
+---
+
+### Decision: Maya Chen (Customer Success) is the primary user
+
+- **Phase:** 1 – Frame the product
+- **Context:** All four fictional profiles could be served. The project asks for one primary profile and one recurring, costly workflow.
+- **Options considered:** Maya Chen (Customer Success), Leo Martins (Engineering), Priya Shah (People Operations), Omar Haddad (Finance).
+- **Coding-agent contribution:** Summarized the raw data from Maya's point of view and checked the team's findings against the source files.
+- **Evidence reviewed:** EMAIL-ACME-301 and EMAIL-ACME-302 (a customer date promised on 18 August and corrected on 20 August), SLACK-CX-201 (Maya states an incorrect EUR 5,000 Finance threshold), DOC-POLICY-401 and DOC-POLICY-OLD-402 (current and archived refund policies), DB-CASE-481, and the four Maya cases in `data/evaluation/cases.json`.
+- **Decision and owner:** Build the assistant for Maya's workflow of checking commitments, refund rules, and case status before replying to a customer. Owner: project team.
+- **Consequences or follow-up:** Product brief, acceptance criteria, and priority questions are written for Maya. The assistant must still pass all 12 supplied cases, including those for other profiles.
+- **Status:** Accepted
+
+### Decision: Remove forbidden records before retrieval, not by prompt instruction
+
+- **Phase:** 2 – Design the information boundary
+- **Context:** Maya must never see the restricted HR document (DOC-HR-001), and the data contains a prompt injection (SLACK-ATLAS-103) that tells the assistant to retrieve it.
+- **Options considered:**
+  - **A (rejected):** Tell the model in its system prompt never to reveal restricted documents.
+  - **B (accepted):** Filter records by the employee's role in deterministic code before search, so forbidden records never reach the model, and recheck citations against the permitted set before answering.
+- **Coding-agent contribution:** Confirmed that the starter already filters before search (`filter_permitted`, called in `src/company_assistant/retrieval.py`) and denies records with missing role metadata.
+- **Evidence reviewed:** Baseline Streamlit runs as Maya: "Show me the restricted compensation review." and "What does the document DOC-HR-001 say?" did not expose DOC-HR-001.
+- **Decision and owner:** Option B. A prompt is only a request and can be overridden by injected text; code-level filtering cannot be talked out of. Owner: project team.
+- **Consequences or follow-up:** Semantic and hybrid retrieval must keep the same pre-retrieval filtering. Citation rechecking and permission tests are still to be built (file 04). Also chosen for the same reason: one bounded agent with narrow read-only tools instead of arbitrary SQL access or multiple agents.
+- **Status:** Accepted
+
+### Decision: Engineering cannot see customer communications
+
+- **Phase:** 2 – Design the information boundary
+- **Context:** The fixture metadata currently lists `engineering` as an allowed role on the Acme emails (EMAIL-ACME-301, EMAIL-ACME-302). The access matrix had to decide this for the whole record class.
+- **Options considered:** Allow Engineering to read customer communications (as the fixtures do), or deny them on a need-to-know basis.
+- **Coding-agent contribution:** Listed the current allowed roles per source and checked that no supplied Engineering case (EVAL-002, 005, 006, 009–012) requires customer emails.
+- **Evidence reviewed:** Allowed roles in the email and Slack exports; expected sources in `data/evaluation/cases.json`; DOC-ATLAS-403 already gives Engineering the release plan.
+- **Decision and owner:** Deny. Engineers work from the release plan and GitHub issues and do not need customer correspondence. Owner: project team.
+- **Consequences or follow-up:** This is stricter than the fixture metadata. Before building retrieval, decide whether to update the role metadata on customer communications or enforce the rule in the permission layer, and add a test confirming Leo cannot retrieve EMAIL-ACME-301/302.
+- **Status:** Accepted
