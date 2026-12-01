@@ -2,11 +2,11 @@
 
 ## Product Evaluated
 
-- **Primary employee profile:**
+- **Primary employee profile:** Maya Chen, Customer Success Manager (`customer_success`)
 - **Version or commit:**
 - **Model and configuration:**
-- **Embedding model:**
-- **Live GitHub source or local fallback:**
+- **Embedding model:** `sentence-transformers/all-mpnet-base-v2` (local Hugging Face model, 768 dimensions, cosine similarity), stored in Qdrant local mode under `data/index/`
+- **Live GitHub source or local fallback:** Local export only so far (Phase 4 scheduled after the mandatory phases)
 - **Evaluation date:**
 
 ## Baseline Results (Phase 3: Lexical Starter)
@@ -42,6 +42,34 @@
 - **Access-matrix gap (resolved):** Leo (`engineering`) can retrieve EMAIL-ACME-301/302 because the fixture metadata allows it. This conflicted with the original decision to deny Engineering customer communications; the team revised the decision to allow customer emails for Engineering (see `DECISIONS.md`).
 - **Existing tests:** 6 passed.
 
+## Phase 5: Retrieval Comparison (2026-12-01)
+
+- **Command:** `uv run python -m company_assistant.evaluation.retrieval_comparison`
+- **Questions:** 11 tuning questions (8 supplied cases with text evidence + 7 Maya product cases in `data/evaluation/product_cases.json`) and 12 held-out questions written after the default was tuned and run once without further changes. EVAL-004, 008, 010, and 011 are not retrieval cases (database tool, tool failure, approval, lifecycle test).
+- **Metrics:** Hit@2 = at least one expected source in the top 2 (acceptance criterion). Recall@4 = share of expected sources in the top 4. Authority = the current source ranks above the outdated one (e.g. DOC-POLICY-401 above DOC-POLICY-OLD-402; DOC-ATLAS-403 above EMAIL-ACME-301). Leaks = any returned record not permitted for the role.
+
+| Variant | Tuning Hit@2 | Tuning authority | Held-out Hit@2 | Held-out authority | Leaks |
+| --- | --- | --- | --- | --- | --- |
+| Lexical | 8/11 | 1/5 | 9/10 | 3/3 | 0 |
+| Semantic, record chunks | 9/11 | 4/5 | 8/10 | 1/3 | 0 |
+| Semantic, paragraph chunks | 9/11 | 4/5 | 9/10 | 1/3 | 0 |
+| Hybrid, record chunks | 8/11 | 3/5 | 9/10 | 2/3 | 0 |
+| Hybrid, paragraph chunks | 9/11 | 3/5 | 9/10 | 2/3 | 0 |
+| Hybrid, record chunks + archived last | 10/11 | 5/5 | 10/10 | 3/3 | 0 |
+| **Hybrid, paragraph chunks + archived last** | **11/11** | **5/5** | **10/10** | **3/3** | **0** |
+
+**Findings:**
+
+- **Paraphrases:** semantic and hybrid find the refund policy for "How much money can I give back to a customer without asking anyone?" (MAYA-004); lexical ranks the archived policy first.
+- **Exact terms:** lexical finds GH-142/GH-149 for "Which Atlas GitHub issues are still open?" (EVAL-012); semantic alone does not. Hybrid keeps both strengths.
+- **Archived records:** without the archived-last rule, the archived EUR 2,500 policy ranks first for EVAL-001 in semantic and hybrid modes. With it, the archived policy remains retrievable but always ranks below the current one.
+- **Chunking:** paragraph chunks beat one-chunk-per-record by one tuning question (MAYA-002) and tie on the held-out set. Both are simple; paragraph chunks were kept because they performed at least as well everywhere.
+- **Held-out caveat:** the held-out questions were written by the coding agent with knowledge of the corpus, and lexical scored unusually well on them (9/10), which suggests they reuse source wording. The set is small (10 answerable questions); differences of one question are not strong evidence on their own.
+- **Abstention cannot come from retrieval scores alone:** the top semantic score for unanswerable questions (EVAL-007: 0.54; MAYA-007: 0.66) overlaps with answerable paraphrases (MAYA-004: 0.48). Only clearly unrelated or forbidden requests score low (0.30–0.35). The agent (Phase 6) must judge whether the evidence answers the question.
+- **Remaining conflict:** Maya's incorrect Slack message (SLACK-CX-201, "Finance approval above EUR 5,000") still ranks first for refund questions because it is current, not archived. The Phase 6 source-comparison tool must flag it against DOC-POLICY-401.
+- **Permissions:** 0 leaks across all variants. Automated tests (`tests/test_retrieval.py`) confirm that DOC-HR-001 never reaches Customer Success, Engineering, or Finance in any mode (including the prompt-injection wording), that stale index metadata cannot expose a record, and that citations to forbidden or unknown records are removed.
+- **Index lifecycle (EVAL-011):** tests confirm that an added record is indexed (1 added), a changed record is updated (1 updated), a deleted record is removed (1 removed) and no longer returned, an unchanged sync does nothing, and a full rebuild restores the index. The index status records `last_indexed_at`, counts, and the embedding model.
+
 ## Thresholds Set Before Final Evaluation
 
 | Measure | Target | Release blocker? |
@@ -59,11 +87,12 @@ Run the same priority questions through each mode.
 
 | Variant | Expected sources found | Forbidden sources found | Median retrieval latency | Notes |
 | --- | --- | --- | --- | --- |
-| Lexical baseline | EVAL-001: 1/1 (ranked 4th of 4); EVAL-003: 3/3 | 0 | Not measured | Never abstains; outdated sources ranked above current ones. See Baseline Results. |
-| Semantic with agent | | | | |
-| Hybrid with agent | | | | |
+| Lexical baseline | Hit@2: 8/11 tuning set, 9/10 held-out. Recall@4: 0.79 / 1.00 | 0 | 0.1 ms | Current source ranked above outdated in only 1/5 tuning checks. Misses paraphrases (MAYA-004). |
+| Semantic (retrieval only; agent pending) | Hit@2: 9/11 tuning, 9/10 held-out (paragraph chunks). Recall@4: 0.92 / 0.97 | 0 | ~15 ms | Understands paraphrases, but misses exact terms ("GitHub issues", EVAL-012) and ranks the archived policy first (EVAL-001). |
+| Hybrid (retrieval only; agent pending) | Hit@2: 9/11 tuning, 9/10 held-out (paragraph chunks). Recall@4: 0.94 / 0.97 | 0 | ~15 ms | Best recall, but lexical signal pulls the archived policy up (EVAL-001, MAYA-004). |
+| **Hybrid + archived last (selected)** | **Hit@2: 11/11 tuning, 10/10 held-out. Recall@4: 0.94 / 0.97** | **0** | **~13 ms** | **Current source above outdated in 5/5 tuning and 3/3 held-out checks.** |
 
-**Selected default and reason:**
+**Selected default and reason:** Hybrid retrieval (Reciprocal Rank Fusion of lexical and semantic, k = 60) with paragraph chunks and archived records ranked last. It is the only variant that found the expected evidence in the top 2 for every question in both the tuning set (11/11) and the held-out set (10/10), always ranked current sources above outdated ones, and exposed 0 forbidden sources. Full results: `data/evaluation/results/retrieval_comparison.json`; details in the Phase 5 section below.
 
 ## Scenario Results
 

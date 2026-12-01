@@ -62,3 +62,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Allow Engineering to read customer emails. Customer emails are `internal`, not `restricted`, and knowing what was promised helps engineers understand why a release date matters to the customer. The customer-operations Slack channel (SLACK-CX-201) stays Customer Success and Finance only. Owner: project team.
 - **Consequences or follow-up:** The access matrix now matches the fixture metadata, so no connector or metadata change is needed. Maya's experience is unaffected.
 - **Status:** Accepted
+
+### Decision: Default retrieval is hybrid with paragraph chunks and archived records last
+
+- **Phase:** 5 – Managed RAG pipeline
+- **Context:** The lexical baseline ranked outdated sources first (the archived refund policy, the obsolete 5 September email). The project requires semantic and hybrid retrieval and a default chosen from evidence.
+- **Options considered:** Lexical, semantic, and hybrid retrieval; one chunk per record vs. one chunk per paragraph; with and without ranking archived records below current ones. A semantic score threshold for "I don't know" was also examined and rejected for retrieval (scores for unanswerable and answerable questions overlap).
+- **Coding-agent contribution:** Built Qdrant local-mode semantic retrieval with local Hugging Face embeddings (`all-mpnet-base-v2`), Reciprocal Rank Fusion (k = 60) for hybrid mode, the archived-last rule, incremental sync with a manifest, a rebuild path, citation rechecking, a comparison script, and permission/lifecycle tests. Added 7 Maya product questions and 12 held-out questions.
+- **Evidence reviewed:** `data/evaluation/results/retrieval_comparison.json` and the Phase 5 section of `EVALUATION_REPORT.md`: the selected variant scored Hit@2 11/11 (tuning) and 10/10 (held-out), ranked current above outdated sources in 8/8 checks, and exposed 0 forbidden sources. 15 automated tests pass.
+- **Decision and owner:** Use hybrid retrieval with paragraph chunks and archived records ranked last as the product default. Keep lexical and semantic modes for comparison only. Owner: project team.
+- **Consequences or follow-up:** Abstention and conflict handling (e.g. Maya's incorrect EUR 5,000 Slack message) move to the Phase 6 agent and its source-comparison tool. The evaluation set is small and the held-out questions were written with knowledge of the corpus; re-run the comparison when sources or questions change.
+- **Status:** Accepted

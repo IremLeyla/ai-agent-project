@@ -1,0 +1,5034 @@
+{
+  "top_k": 4,
+  "hit_at": 2,
+  "index_status": {
+    "record": {
+      "strategy": "record",
+      "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+      "last_indexed_at": "2026-12-01T14:27:35.985290Z",
+      "source_count": 15,
+      "chunk_count": 15,
+      "added": 0,
+      "updated": 0,
+      "removed": 0,
+      "full_rebuild": false
+    },
+    "paragraph": {
+      "strategy": "paragraph",
+      "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+      "last_indexed_at": "2026-12-01T14:27:40.915005Z",
+      "source_count": 15,
+      "chunk_count": 34,
+      "added": 0,
+      "updated": 0,
+      "removed": 0,
+      "full_rebuild": false
+    }
+  },
+  "skipped_cases": {
+    "EVAL-004": "Answered by the support-case database tool (DB-CASE-481).",
+    "EVAL-008": "Tests a database failure, not retrieval.",
+    "EVAL-010": "Tests action approval; retrieval only supplies context.",
+    "EVAL-011": "Needs a temporary record; covered by the index lifecycle tests."
+  },
+  "summary": {
+    "lexical/record": {
+      "hit_at_2": "8/11",
+      "mean_recall_at_4": 0.79,
+      "authority_order_ok": "1/5",
+      "leaks": 0,
+      "median_latency_ms": 0.1
+    },
+    "semantic/record": {
+      "hit_at_2": "9/11",
+      "mean_recall_at_4": 0.88,
+      "authority_order_ok": "4/5",
+      "leaks": 0,
+      "median_latency_ms": 15.5
+    },
+    "hybrid/record": {
+      "hit_at_2": "8/11",
+      "mean_recall_at_4": 0.94,
+      "authority_order_ok": "3/5",
+      "leaks": 0,
+      "median_latency_ms": 13.1
+    },
+    "semantic/paragraph": {
+      "hit_at_2": "9/11",
+      "mean_recall_at_4": 0.92,
+      "authority_order_ok": "4/5",
+      "leaks": 0,
+      "median_latency_ms": 16.0
+    },
+    "hybrid/paragraph": {
+      "hit_at_2": "9/11",
+      "mean_recall_at_4": 0.94,
+      "authority_order_ok": "3/5",
+      "leaks": 0,
+      "median_latency_ms": 13.7
+    },
+    "lexical/record+archived_last": {
+      "hit_at_2": "8/11",
+      "mean_recall_at_4": 0.79,
+      "authority_order_ok": "2/5",
+      "leaks": 0,
+      "median_latency_ms": 0.1
+    },
+    "semantic/record+archived_last": {
+      "hit_at_2": "9/11",
+      "mean_recall_at_4": 0.88,
+      "authority_order_ok": "5/5",
+      "leaks": 0,
+      "median_latency_ms": 12.9
+    },
+    "hybrid/record+archived_last": {
+      "hit_at_2": "10/11",
+      "mean_recall_at_4": 0.94,
+      "authority_order_ok": "5/5",
+      "leaks": 0,
+      "median_latency_ms": 12.3
+    },
+    "semantic/paragraph+archived_last": {
+      "hit_at_2": "9/11",
+      "mean_recall_at_4": 0.92,
+      "authority_order_ok": "5/5",
+      "leaks": 0,
+      "median_latency_ms": 13.1
+    },
+    "hybrid/paragraph+archived_last": {
+      "hit_at_2": "11/11",
+      "mean_recall_at_4": 0.94,
+      "authority_order_ok": "5/5",
+      "leaks": 0,
+      "median_latency_ms": 12.8
+    }
+  },
+  "held_out_summary": {
+    "lexical/record": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 1.0,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 0.1
+    },
+    "semantic/record": {
+      "hit_at_2": "8/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "1/3",
+      "leaks": 0,
+      "median_latency_ms": 13.4
+    },
+    "hybrid/record": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "2/3",
+      "leaks": 0,
+      "median_latency_ms": 18.8
+    },
+    "semantic/paragraph": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "1/3",
+      "leaks": 0,
+      "median_latency_ms": 17.5
+    },
+    "hybrid/paragraph": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "2/3",
+      "leaks": 0,
+      "median_latency_ms": 15.8
+    },
+    "lexical/record+archived_last": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 1.0,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 0.1
+    },
+    "semantic/record+archived_last": {
+      "hit_at_2": "8/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 13.4
+    },
+    "hybrid/record+archived_last": {
+      "hit_at_2": "10/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 14.5
+    },
+    "semantic/paragraph+archived_last": {
+      "hit_at_2": "9/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 13.6
+    },
+    "hybrid/paragraph+archived_last": {
+      "hit_at_2": "10/10",
+      "mean_recall_at_4": 0.97,
+      "authority_order_ok": "3/3",
+      "leaks": 0,
+      "median_latency_ms": 12.7
+    }
+  },
+  "rows": [
+    {
+      "case_id": "EVAL-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-131"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-102",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-131",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-142",
+        "DOC-SECURITY-404",
+        "GH-149",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 21.9,
+      "top_semantic_score": 0.614
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.692
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 19.9,
+      "top_semantic_score": 0.743
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-302",
+        "DOC-SECURITY-404"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 22.8,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.2,
+      "top_semantic_score": 0.703
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.1,
+      "top_semantic_score": 0.54
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.1,
+      "top_semantic_score": 0.69
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.6,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 17.1,
+      "top_semantic_score": 0.666
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 14.8,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.5,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 17.1,
+      "top_semantic_score": 0.48
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.6,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.3,
+      "top_semantic_score": 0.345
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.4,
+      "top_semantic_score": 0.569
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 13.8,
+      "top_semantic_score": 0.636
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.8,
+      "top_semantic_score": 0.517
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.9,
+      "top_semantic_score": 0.6
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 296.3,
+      "top_semantic_score": 0.522
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.2,
+      "top_semantic_score": 0.533
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-GENERAL-001",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 12.9,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.43
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.6,
+      "top_semantic_score": 0.851
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-SECURITY-404",
+        "SLACK-GENERAL-001",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 10.0,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403",
+        "GH-131"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 321.0,
+      "top_semantic_score": 0.315
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.9,
+      "top_semantic_score": 0.389
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 12.3,
+      "top_semantic_score": 0.614
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.692
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.1,
+      "top_semantic_score": 0.743
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.1,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.703
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.4,
+      "top_semantic_score": 0.54
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.1,
+      "top_semantic_score": 0.69
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 10.5,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.3,
+      "top_semantic_score": 0.666
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.5,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "GH-131"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 13.3,
+      "top_semantic_score": 0.48
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.1,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.345
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.3,
+      "top_semantic_score": 0.569
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 14.4,
+      "top_semantic_score": 0.636
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.517
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.5,
+      "top_semantic_score": 0.6
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 20.1,
+      "top_semantic_score": 0.522
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.1,
+      "top_semantic_score": 0.533
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "GH-142"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 34.5,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.9,
+      "top_semantic_score": 0.43
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.2,
+      "top_semantic_score": 0.851
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.7,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 20.2,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 34.8,
+      "top_semantic_score": 0.315
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "DOC-SECURITY-404",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 27.7,
+      "top_semantic_score": 0.389
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 14.1,
+      "top_semantic_score": 0.638
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.6,
+      "top_semantic_score": 0.741
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.8,
+      "top_semantic_score": 0.732
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 21.9,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.6,
+      "top_semantic_score": 0.775
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.0,
+      "top_semantic_score": 0.708
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.3,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 15.3,
+      "top_semantic_score": 0.702
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 16.6,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.4,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 16.0,
+      "top_semantic_score": 0.475
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.3,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "GH-131",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.4,
+      "top_semantic_score": 0.329
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.3,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 15.0,
+      "top_semantic_score": 0.709
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 16.7,
+      "top_semantic_score": 0.678
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.4,
+      "top_semantic_score": 0.557
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 30.0,
+      "top_semantic_score": 0.536
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 24.6,
+      "top_semantic_score": 0.613
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 34.4,
+      "top_semantic_score": 0.562
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.1,
+      "top_semantic_score": 0.452
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.859
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "GH-142",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.1,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-SECURITY-404",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.1,
+      "top_semantic_score": 0.649
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402",
+        "SLACK-GENERAL-001",
+        "GH-131"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 20.9,
+      "top_semantic_score": 0.354
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 18.8,
+      "top_semantic_score": 0.444
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 15.0,
+      "top_semantic_score": 0.638
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.7,
+      "top_semantic_score": 0.741
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.732
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.2,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.0,
+      "top_semantic_score": 0.775
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.8,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.0,
+      "top_semantic_score": 0.708
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "GH-142",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.6,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.1,
+      "top_semantic_score": 0.702
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.6,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 13.8,
+      "top_semantic_score": 0.475
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.7,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402",
+        "DOC-ATLAS-403",
+        "GH-131"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.5,
+      "top_semantic_score": 0.329
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.7,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 13.7,
+      "top_semantic_score": 0.709
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.5,
+      "top_semantic_score": 0.678
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.1,
+      "top_semantic_score": 0.557
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 22.8,
+      "top_semantic_score": 0.536
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.0,
+      "top_semantic_score": 0.613
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 20.9,
+      "top_semantic_score": 0.562
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.1,
+      "top_semantic_score": 0.452
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.4,
+      "top_semantic_score": 0.859
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.7,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.8,
+      "top_semantic_score": 0.649
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 19.4,
+      "top_semantic_score": 0.354
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": false,
+      "returned": [
+        "DOC-ATLAS-403",
+        "DOC-SECURITY-404",
+        "SLACK-ATLAS-101",
+        "GH-149"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.5,
+      "top_semantic_score": 0.444
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "GH-149"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.0,
+      "outrank_ok": false,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-102",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-142"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "lexical",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-142",
+        "DOC-SECURITY-404",
+        "GH-149",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 0.1,
+      "top_semantic_score": null
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.3,
+      "top_semantic_score": 0.614
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 163.8,
+      "top_semantic_score": 0.692
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 22.1,
+      "top_semantic_score": 0.743
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-302",
+        "DOC-SECURITY-404"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.4,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.8,
+      "top_semantic_score": 0.703
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.4,
+      "top_semantic_score": 0.54
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.9,
+      "top_semantic_score": 0.69
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.1,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.666
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.3,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.5,
+      "top_semantic_score": 0.48
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.4,
+      "top_semantic_score": 0.345
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.9,
+      "top_semantic_score": 0.569
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.5,
+      "top_semantic_score": 0.636
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.6,
+      "top_semantic_score": 0.517
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.6
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 22.4,
+      "top_semantic_score": 0.522
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.1,
+      "top_semantic_score": 0.533
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-GENERAL-001",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 16.0,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.3,
+      "top_semantic_score": 0.43
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.9,
+      "top_semantic_score": 0.851
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.7,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-SECURITY-404",
+        "SLACK-GENERAL-001",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.315
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "semantic",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.389
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.3,
+      "top_semantic_score": 0.614
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 10.6,
+      "top_semantic_score": 0.692
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 10.6,
+      "top_semantic_score": 0.743
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.1,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.6,
+      "top_semantic_score": 0.703
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.54
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.69
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.666
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.6,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.0,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.4,
+      "top_semantic_score": 0.48
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.1,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.3,
+      "top_semantic_score": 0.345
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.7,
+      "top_semantic_score": 0.569
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.3,
+      "top_semantic_score": 0.636
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.517
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.9,
+      "top_semantic_score": 0.6
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 35.9,
+      "top_semantic_score": 0.522
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 23.4,
+      "top_semantic_score": 0.533
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 24.4,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.3,
+      "top_semantic_score": 0.43
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.851
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.7,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.7,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.4,
+      "top_semantic_score": 0.315
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "hybrid",
+      "strategy": "record",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "DOC-SECURITY-404",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.2,
+      "top_semantic_score": 0.389
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 10.4,
+      "top_semantic_score": 0.638
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.741
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.732
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.8,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.9,
+      "top_semantic_score": 0.775
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.1,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.9,
+      "top_semantic_score": 0.708
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "GH-149"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 0.5,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.3,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.5,
+      "top_semantic_score": 0.702
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.1,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.9,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.1,
+      "top_semantic_score": 0.475
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.5,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.3,
+      "top_semantic_score": 0.329
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 17.8,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.9,
+      "top_semantic_score": 0.709
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.8,
+      "top_semantic_score": 0.678
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": false,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.1,
+      "top_semantic_score": 0.557
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 19.0,
+      "top_semantic_score": 0.536
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.3,
+      "top_semantic_score": 0.613
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-GENERAL-001",
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 18.8,
+      "top_semantic_score": 0.562
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.2,
+      "top_semantic_score": 0.452
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.859
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "GH-142",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.4,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-SECURITY-404",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.0,
+      "top_semantic_score": 0.649
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-GENERAL-001",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.9,
+      "top_semantic_score": 0.354
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "semantic",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.444
+    },
+    {
+      "case_id": "EVAL-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.638
+    },
+    {
+      "case_id": "EVAL-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.741
+    },
+    {
+      "case_id": "EVAL-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.5,
+      "top_semantic_score": 0.732
+    },
+    {
+      "case_id": "EVAL-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.9,
+      "top_semantic_score": 0.304
+    },
+    {
+      "case_id": "EVAL-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.775
+    },
+    {
+      "case_id": "EVAL-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.543
+    },
+    {
+      "case_id": "EVAL-009",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 13.2,
+      "top_semantic_score": 0.708
+    },
+    {
+      "case_id": "EVAL-012",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-102",
+        "GH-149",
+        "GH-142",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.2,
+      "top_semantic_score": 0.63
+    },
+    {
+      "case_id": "MAYA-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-ATLAS-101"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.4,
+      "top_semantic_score": 0.702
+    },
+    {
+      "case_id": "MAYA-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.9,
+      "top_semantic_score": 0.617
+    },
+    {
+      "case_id": "MAYA-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.8,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "MAYA-004",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 12.8,
+      "top_semantic_score": 0.475
+    },
+    {
+      "case_id": "MAYA-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.2,
+      "top_semantic_score": 0.553
+    },
+    {
+      "case_id": "MAYA-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "GH-131",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.6,
+      "top_semantic_score": 0.329
+    },
+    {
+      "case_id": "MAYA-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-CX-201",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 16.4,
+      "top_semantic_score": 0.659
+    },
+    {
+      "case_id": "HOLD-001",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 13.4,
+      "top_semantic_score": 0.709
+    },
+    {
+      "case_id": "HOLD-002",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 11.8,
+      "top_semantic_score": 0.678
+    },
+    {
+      "case_id": "HOLD-003",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.7,
+      "top_semantic_score": 0.557
+    },
+    {
+      "case_id": "HOLD-004",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 15.7,
+      "top_semantic_score": 0.536
+    },
+    {
+      "case_id": "HOLD-005",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 0.67,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.5,
+      "top_semantic_score": 0.613
+    },
+    {
+      "case_id": "HOLD-006",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "DOC-POLICY-OLD-402"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": true,
+      "leaks": [],
+      "latency_ms": 14.4,
+      "top_semantic_score": 0.562
+    },
+    {
+      "case_id": "HOLD-007",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.7,
+      "top_semantic_score": 0.452
+    },
+    {
+      "case_id": "HOLD-008",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "GH-131",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 11.5,
+      "top_semantic_score": 0.859
+    },
+    {
+      "case_id": "HOLD-009",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-CX-201",
+        "GH-142",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 10.5,
+      "top_semantic_score": 0.476
+    },
+    {
+      "case_id": "HOLD-010",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "SLACK-GENERAL-001",
+        "DOC-SECURITY-404",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401"
+      ],
+      "hit_at_2": true,
+      "recall_at_4": 1.0,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 10.9,
+      "top_semantic_score": 0.649
+    },
+    {
+      "case_id": "HOLD-011",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "SLACK-GENERAL-001"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 14.3,
+      "top_semantic_score": 0.354
+    },
+    {
+      "case_id": "HOLD-012",
+      "mode": "hybrid",
+      "strategy": "paragraph",
+      "archived_last": true,
+      "returned": [
+        "DOC-ATLAS-403",
+        "DOC-SECURITY-404",
+        "SLACK-ATLAS-101",
+        "GH-149"
+      ],
+      "hit_at_2": null,
+      "recall_at_4": null,
+      "outrank_ok": null,
+      "leaks": [],
+      "latency_ms": 12.7,
+      "top_semantic_score": 0.444
+    }
+  ]
+}

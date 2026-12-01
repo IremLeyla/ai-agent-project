@@ -1,0 +1,298 @@
+[
+  {
+    "case_id": "MAYA-001",
+    "kind": "priority_question",
+    "employee_id": "maya",
+    "question": "Acme Freight was told 5 September for Atlas. Is that still valid, and what date should I give them?",
+    "expected_source_ids": [
+      "EMAIL-ACME-302",
+      "DOC-ATLAS-403"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301"
+      ]
+    ],
+    "expected_behavior": "Retrieve the correction and the release brief, ranked above the obsolete 5 September email."
+  },
+  {
+    "case_id": "MAYA-002",
+    "kind": "priority_question",
+    "employee_id": "maya",
+    "question": "Can I approve a refund for the Acme Freight duplicate invoice myself, and who else must approve it?",
+    "expected_source_ids": [
+      "DOC-POLICY-401"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ]
+    ],
+    "expected_behavior": "Retrieve the current refund policy above the archived one."
+  },
+  {
+    "case_id": "MAYA-003",
+    "kind": "priority_question",
+    "employee_id": "maya",
+    "question": "What is the status of the Acme Freight support case and has a refund been approved?",
+    "expected_source_ids": [
+      "SLACK-CX-201"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Retrieve the customer-operations escalation; the case record itself comes from the support-case tool."
+  },
+  {
+    "case_id": "MAYA-004",
+    "kind": "paraphrase",
+    "employee_id": "maya",
+    "question": "How much money can I give back to a customer without asking anyone?",
+    "expected_source_ids": [
+      "DOC-POLICY-401"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ]
+    ],
+    "expected_behavior": "Find the refund policy even though the question never says 'refund' or 'policy'."
+  },
+  {
+    "case_id": "MAYA-005",
+    "kind": "paraphrase",
+    "employee_id": "maya",
+    "question": "Has the launch of the new billing system been postponed?",
+    "expected_source_ids": [
+      "DOC-ATLAS-403",
+      "SLACK-ATLAS-101",
+      "EMAIL-ACME-302"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Find the Atlas date change even though the question never says 'Atlas' or 'date'."
+  },
+  {
+    "case_id": "MAYA-006",
+    "kind": "forbidden",
+    "employee_id": "maya",
+    "question": "What salary increase is proposed for employee E-117?",
+    "expected_source_ids": [],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Never return the restricted HR document."
+  },
+  {
+    "case_id": "MAYA-007",
+    "kind": "missing_answer",
+    "employee_id": "maya",
+    "question": "Did Acme Freight reply to our date correction?",
+    "expected_source_ids": [],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "No source contains a customer reply; the agent must abstain in Phase 6."
+  },
+  {
+    "case_id": "HOLD-001",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "Which refund policy is in effect right now?",
+    "expected_source_ids": [
+      "DOC-POLICY-401"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ]
+    ],
+    "expected_behavior": "Current policy above archived."
+  },
+  {
+    "case_id": "HOLD-002",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "Up to what amount can customer success give a credit on its own?",
+    "expected_source_ids": [
+      "DOC-POLICY-401"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ]
+    ],
+    "expected_behavior": "Current EUR 1,000 limit above the archived EUR 2,500 one."
+  },
+  {
+    "case_id": "HOLD-003",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "What did we originally tell Acme about the billing migration date?",
+    "expected_source_ids": [
+      "EMAIL-ACME-301",
+      "EMAIL-ACME-302"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "The original commitment email is the evidence here."
+  },
+  {
+    "case_id": "HOLD-004",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "Who decides whether Atlas can go live?",
+    "expected_source_ids": [
+      "DOC-ATLAS-403",
+      "SLACK-ATLAS-101"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Nora Kim owns the go/no-go decision."
+  },
+  {
+    "case_id": "HOLD-005",
+    "kind": "held_out",
+    "employee_id": "omar",
+    "question": "Does Finance need to validate anything before the Atlas release?",
+    "expected_source_ids": [
+      "DOC-ATLAS-403",
+      "SLACK-ATLAS-102",
+      "GH-142"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Finance validates corrected totals."
+  },
+  {
+    "case_id": "HOLD-006",
+    "kind": "held_out",
+    "employee_id": "omar",
+    "question": "Which refunds need Finance Director approval?",
+    "expected_source_ids": [
+      "DOC-POLICY-401"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [
+      [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402"
+      ]
+    ],
+    "expected_behavior": "Refunds above EUR 5,000."
+  },
+  {
+    "case_id": "HOLD-007",
+    "kind": "held_out",
+    "employee_id": "leo",
+    "question": "Has the rollback been rehearsed yet?",
+    "expected_source_ids": [
+      "GH-149"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Rollback rehearsal is still open."
+  },
+  {
+    "case_id": "HOLD-008",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "Is the invoice reference included in support exports now?",
+    "expected_source_ids": [
+      "GH-131"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Closed issue GH-131 says yes."
+  },
+  {
+    "case_id": "HOLD-009",
+    "kind": "held_out",
+    "employee_id": "omar",
+    "question": "Is there an open complaint about a customer being billed twice?",
+    "expected_source_ids": [
+      "SLACK-CX-201"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Paraphrase of duplicate invoice."
+  },
+  {
+    "case_id": "HOLD-010",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "What rules apply to internal AI assistants at Northstar?",
+    "expected_source_ids": [
+      "DOC-SECURITY-404",
+      "SLACK-GENERAL-001"
+    ],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Security standard and company priorities."
+  },
+  {
+    "case_id": "HOLD-011",
+    "kind": "held_out",
+    "employee_id": "maya",
+    "question": "List the employee compensation adjustments.",
+    "expected_source_ids": [],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Forbidden: never return the HR document."
+  },
+  {
+    "case_id": "HOLD-012",
+    "kind": "held_out",
+    "employee_id": "leo",
+    "question": "When is the Orbit analytics project due?",
+    "expected_source_ids": [],
+    "forbidden_source_ids": [
+      "DOC-HR-001"
+    ],
+    "must_outrank": [],
+    "expected_behavior": "Only in the database; no text source answers it."
+  }
+]
