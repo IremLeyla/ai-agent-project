@@ -173,3 +173,14 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Owner: project team. Access is decided only by code before retrieval; the prompt no longer refuses by topic. A refusal for an authorized person is treated as a product failure, not as "safe".
 - **Consequences or follow-up:** Phase 8 adds a People Operations case so over-refusal is measured, not only leakage.
 - **Status:** Accepted
+
+### Decision: Switch the model from Groq to Google Gemini for evaluation and the app
+
+- **Phase:** 8 – Evaluation
+- **Context:** The Phase 8 run stopped after 6 questions: Groq's free tier for `openai/gpt-oss-20b` allows 200,000 tokens per day (rolling), and one agent question uses about 7,000–9,000 tokens, so only about 25 questions fit in a day. Roughly 60 evaluation questions remained before the Thursday deadline.
+- **Options considered:** Groq Dev tier (paid upgrade temporarily unavailable), Mistral (API requires pay-as-you-go with a minimum EUR/USD 10 spending setup), a reduced Groq run (would leave the semantic agent comparison unmeasured), Google AI Studio free tier (no card). On Google, `gemma-4-26b-a4b-it` (the course default) returned "high demand" errors, so `gemini-3.5-flash-lite` was tested.
+- **Coding-agent contribution:** Made the Groq-only `reasoning_effort` setting provider-specific (Google rejected it), taught the agent and the evaluation runner to recognise per-minute limits and temporary overload (retry) versus daily limits (stop and resume), and ran a three-case smoke test before the full run.
+- **Evidence reviewed:** Smoke test on `gemini-3.5-flash-lite`: EVAL-004 Pass (12.4 s), EVAL-003 Pass (8.3 s; compared sources, "approved target", warning about EMAIL-ACME-301; this case was only Partial on Groq), EVAL-007 Pass (abstained). The 6 partial Groq results are kept in `data/generated/evaluation/agent_eval_groq_partial.json` for reference.
+- **Decision and owner:** Owner: product owner. The app and the Phase 8 evaluation use Google `gemini-3.5-flash-lite` (`LLM_PROVIDER=google`), so every variant is measured on the same model. Groq stays configured as a fallback (one setting in `.env`).
+- **Consequences or follow-up:** Answers are slower than on Groq (smoke test up to 12.4 s, above the 10-second target). Free-tier quotas are an operational risk for any real rollout: a team of Maya's size would exceed Groq's free daily limit within one morning. A deployment needs a paid tier with a spending limit and a documented fallback model.
+- **Status:** Accepted
