@@ -16,6 +16,7 @@ EVAL-012 additionally runs once against live GitHub.
 
 import argparse
 import json
+import os
 import re
 import shutil
 import sys
@@ -24,6 +25,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from company_assistant import llm  # noqa: F401 - loads .env before the model label is read
 from company_assistant.agent import Turn, run_agent
 from company_assistant.api import EMPLOYEES
 from company_assistant.connectors import GitHubSourceStatus, load_all_documents
@@ -359,7 +361,15 @@ def _quota(record: dict) -> str | None:
     if record.get("status") != "error":
         return None
     text = record.get("text", "")
-    return "daily" if "daily" in text else "minute" if "quota" in text else None
+    if "daily" in text:
+        return "daily"
+    # Per-minute limits and temporary overload ("unavailable") are worth a retry.
+    return "minute" if "quota" in text or "unavailable" in text else None
+
+
+def _model_label() -> str:
+    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+    return f"{provider} / {os.getenv(f'{provider.upper()}_MODEL', 'default')}"
 
 
 def _save(results: dict) -> None:
@@ -378,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     cases = [c for c in load_cases() if not args.only or c.case_id in args.only]
     results = json.loads(RESULTS_PATH.read_text()) if RESULTS_PATH.exists() else {"records": {}}
     results["config"] = {
-        "updated_at": datetime.now(UTC).isoformat(), "model": "groq / openai/gpt-oss-20b (reasoning low)",
+        "updated_at": datetime.now(UTC).isoformat(), "model": _model_label(),
         "embedding": "sentence-transformers/all-mpnet-base-v2", "chunking": "paragraph",
         "sources": "local exports (EVAL-012-LIVE: live GitHub)",
     }

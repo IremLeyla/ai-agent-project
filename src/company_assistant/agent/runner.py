@@ -7,6 +7,7 @@ downgraded, and the trace is built from the real tool calls.
 """
 
 import json
+import os
 import re
 import time
 from typing import Literal
@@ -68,8 +69,10 @@ def build_agent(context: ToolContext, model: BaseChatModel | None = None):
 
     if model is None:
         model = create_chat_model(max_tokens=2048)
-        if "reasoning_effort" in type(model).model_fields:
+        provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+        if provider == "groq" and "reasoning_effort" in type(model).model_fields:
             # Low reasoning keeps gpt-oss in the tool-call format and saves tokens.
+            # Other providers reject or ignore this setting.
             model = model.model_copy(update={"reasoning_effort": "low"})
     return create_agent(
         model,
@@ -283,9 +286,11 @@ def run_agent(
                     [],
                     latency_ms=round((time.perf_counter() - start) * 1000),
                 )
-            if type(error).__name__ != "RateLimitError":
+            message = str(error).lower()
+            limited = type(error).__name__ == "RateLimitError" or "429" in message or "resource_exhausted" in message
+            if not limited:
                 reason = "the model is unavailable"
-            elif "per day" in str(error).lower():
+            elif "per day" in message or "perday" in message:
                 reason = "the free daily model quota is exhausted"
             else:
                 reason = "the free model quota is exhausted for this minute"
