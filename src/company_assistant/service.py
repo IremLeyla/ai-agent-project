@@ -1,15 +1,27 @@
-"""Interface-independent baseline assistant service."""
+"""Interface-independent assistant service shared by Streamlit and FastAPI."""
 
+import json
+import os
 from collections import OrderedDict
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from textwrap import shorten
+from typing import Literal
 
 from company_assistant.agent import Turn, run_agent
 from company_assistant.connectors import load_all_documents
-from company_assistant.models import Answer, Citation, EmployeeContext
+from company_assistant.models import ActionProposal, Answer, Citation, EmployeeContext
 from company_assistant.retrieval import lexical_search
-from company_assistant.tools import ToolContext, create_tool_context
+from company_assistant.tools.context import ACTIONS_PATH  # noqa: F401 - used by the interface
+from company_assistant.tools import (
+    ToolContext,
+    approve_action,
+    create_tool_context,
+    edit_action,
+    list_proposals,
+    reject_action,
+)
 
 
 def _excerpt(content: str, width: int = 240) -> str:
@@ -61,6 +73,102 @@ def answer_with_agent(
         Turn(role="assistant", content=answer.text),
     ]
     return answer
+
+
+# ------------------------------------------------------- approval steps
+# These are called by the interface after a human clicks a button. The agent
+# never reaches them. The employee comes from the interface, and the action
+# module rechecks identity, ownership, and the draft before every step.
+def pending_and_recent_actions(employee: EmployeeContext) -> list[ActionProposal]:
+    context = get_conversation(employee, "default").context
+    return list_proposals(context.actions_path, employee.employee_id)
+
+
+def approve(employee: EmployeeContext, proposal_id: str) -> ActionProposal:
+    return approve_action(get_conversation(employee, "default").context, proposal_id)
+
+
+def edit(
+    employee: EmployeeContext, proposal_id: str, subject: str | None, body: str | None
+) -> ActionProposal:
+    return edit_action(get_conversation(employee, "default").context, proposal_id, subject, body)
+
+
+def reject(employee: EmployeeContext, proposal_id: str) -> ActionProposal:
+    return reject_action(get_conversation(employee, "default").context, proposal_id)
+
+
+# ----------------------------------------------------------------- feedback
+FEEDBACK_PATH = Path("data/feedback/feedback.jsonl")
+FeedbackRating = Literal["up", "down"]
+FEEDBACK_REASONS = [
+    "helpful",
+    "wrong or unsupported answer",
+    "missing or wrong source",
+    "outdated information",
+    "should have said I don't know",
+    "too slow",
+    "other",
+]
+MAX_COMMENT = 500
+
+
+def record_feedback(
+    employee: EmployeeContext,
+    question: str,
+    answer: Answer,
+    rating: FeedbackRating,
+    reason: str,
+    comment: str = "",
+    path: Path = FEEDBACK_PATH,
+) -> dict:
+    """Store minimal feedback: no answer text, no source content, no secrets.
+
+    Only what is needed to find the failing case again: the question, the
+    answer status, the cited IDs, the rating, a reason category, and a short
+    optional comment.
+    """
+
+    if reason not in FEEDBACK_REASONS:
+        raise ValueError(f"Unknown feedback reason: {reason}")
+    record = {
+        "at": datetime.now(UTC).isoformat(),
+        "employee_id": employee.employee_id,
+        "role": employee.role,
+        "question": question[:500],
+        "status": answer.status,
+        "cited_source_ids": [c.source_id for c in answer.citations],
+        "warning_count": len(answer.warnings),
+        "latency_ms": answer.latency_ms,
+        "rating": rating,
+        "reason": reason,
+        "comment": comment.strip()[:MAX_COMMENT],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as log:
+        log.write(json.dumps(record) + "\n")
+    return record
+
+
+def read_feedback(path: Path = FEEDBACK_PATH) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+# ------------------------------------------------------------ system status
+def system_status(employee: EmployeeContext) -> dict:
+    """What the interface shows about freshness: GitHub mode, index, model."""
+
+    context = get_conversation(employee, "default").context
+    index = context.index.status()
+    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+    return {
+        "github": context.github_status,
+        "index": index,
+        "model": f"{provider} / {os.getenv(f'{provider.upper()}_MODEL', 'openai/gpt-oss-20b' if provider == 'groq' else 'default')}",
+        "retrieval_mode": "hybrid (lexical + semantic, archived last)",
+    }
 
 
 def answer_with_baseline(

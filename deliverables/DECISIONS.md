@@ -118,3 +118,18 @@ Record meaningful product and architecture decisions, not every small edit.
   - `reasoning_effort=low` because it kept the model in the tool-call format and reduced token use.
 - **Consequences or follow-up:** About one question per minute on the free tier; evaluation must pace requests. Watch for misattributed citations (a fact cited to the wrong source) in Phase 8, since the citation check verifies permission and retrieval, not sentence-level support.
 - **Status:** Accepted
+
+### Decision: Approvals in a separate tab; minimal feedback; visible data freshness
+
+- **Phase:** 7 – Product experience
+- **Context:** Maya must see why she can trust an answer (status, sources, warnings, how it was made), approve or reject a draft email outside the chat, and give feedback that helps improve the assistant without collecting more data than needed.
+- **Options considered:** Approval buttons inside the chat answer vs. a separate Approvals tab; free-text feedback vs. thumbs plus a reason category; hiding vs. showing GitHub and index freshness.
+- **Coding-agent contribution:** Rebuilt `app.py` (status badges, warnings, sources with live GitHub links, trace with latency, thumbs feedback with reasons, Approvals tab with edit/approve/reject and audit log, sidebar data status, agent/baseline switch). Added service functions and FastAPI endpoints (`/ask` with agent mode, `/actions/...` approve/edit/reject, `/feedback`, `/status`), and 8 interface tests.
+- **Evidence reviewed:** 68 automated tests pass, including: another employee cannot list or approve Maya's draft (HTTP 409, nothing sent), a rejected draft cannot be approved later, edits keep the draft pending, unknown employees get HTTP 403, and stored feedback contains no answer text. Headless app check showed "GitHub: live (4 issues)" and the index update time.
+- **Decision and owner:** Owner: project team.
+  - Approvals live in their own tab; the chat only says a draft is waiting. A model answer can never approve its own action, and edited drafts must be saved (and stay pending) before they can be approved.
+  - Feedback stores the question, status, cited IDs, rating, one reason category, and a comment of at most 500 characters, in `data/feedback/` (git-ignored). No answer text or source content.
+  - The sidebar always shows whether GitHub is live or a local fallback, when the index was last updated, the retrieval mode, and the model.
+  - Switching profile starts a new conversation, so one person never inherits another person's context.
+- **Consequences or follow-up:** In the prototype the employee is chosen from a list; a real deployment needs single sign-on so identity cannot be picked. Feedback reasons feed the Phase 8 failure analysis.
+- **Status:** Accepted

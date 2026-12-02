@@ -243,3 +243,14 @@ def reject_action(context: ToolContext, proposal_id: str) -> ActionProposal:
     _save(root, proposal)
     _audit(root, proposal, "rejected", context.employee.employee_id)
     return proposal
+
+
+def list_proposals(root: Path, employee_id: str) -> list[ActionProposal]:
+    """Proposals requested by one employee, newest first. Never other people's."""
+
+    folder = root / "proposals"
+    if not folder.exists():
+        return []
+    files = sorted(folder.glob("ACT-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    proposals = [ActionProposal.model_validate_json(p.read_text(encoding="utf-8")) for p in files]
+    return [p for p in proposals if p.requested_by == employee_id]
