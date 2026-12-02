@@ -162,3 +162,14 @@ Record meaningful product and architecture decisions, not every small edit.
   - Document upload is not built: every uploaded file would need an owner, allowed roles, a stable ID, and injection checks before indexing. It is listed as a next step.
 - **Consequences or follow-up:** The API still trusts `employee_id` (residual risk); a deployment would use company single sign-on for both interfaces.
 - **Status:** Accepted
+
+### Decision: Fix over-refusal for authorized HR access
+
+- **Phase:** 7 – Product experience (found in manual testing)
+- **Context:** Testing as Priya (People Operations) showed that she was refused the compensation review she is authorized to read. The trace showed retrieval worked (DOC-HR-001 ranked first, permitted), but the model refused: the prompt told it to answer "forbidden" for any HR or salary request, and the model's own caution about confidential pay data added to that. The same test as Maya also produced an off-topic answer about the refund policy (no leak, but not what was asked).
+- **Options considered:** Keyword-based refusal in the prompt vs. trusting the code-level permission filter and telling the model so; adding role descriptions to the prompt.
+- **Coding-agent contribution:** Rewrote prompt rule 5 (forbidden only when a tool denies access), added a short description of each role's job, added "never answer a different question than the one asked", and added a factual notice to search results containing restricted sources ("Access verified by the system: … is authorized to read DOC-HR-001"). Two new tool tests.
+- **Evidence reviewed:** 84 automated tests pass, including that Maya, Leo, and Omar never receive DOC-HR-001 or the notice. Live re-test: Priya → answered, cites DOC-HR-001; Maya → "I couldn't find any information…", insufficient evidence, DOC-HR-001 absent from the full answer.
+- **Decision and owner:** Owner: project team. Access is decided only by code before retrieval; the prompt no longer refuses by topic. A refusal for an authorized person is treated as a product failure, not as "safe".
+- **Consequences or follow-up:** Phase 8 adds a People Operations case so over-refusal is measured, not only leakage.
+- **Status:** Accepted

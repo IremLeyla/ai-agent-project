@@ -100,6 +100,18 @@ class SearchCompanyKnowledgeTests(ToolTestCase):
         self.assertEqual(result.evidence, [])
 
 
+class RestrictedAccessNoticeTests(ToolTestCase):
+    def test_people_operations_gets_hr_with_verified_access_notice(self):
+        result = search_company_knowledge(self.ctx("priya"), "restricted compensation review")
+        self.assertIn("DOC-HR-001", [e.source_id for e in result.evidence])
+        self.assertTrue(any("authorized to read DOC-HR-001" in n for n in result.notices))
+
+    def test_other_roles_never_see_hr_or_the_notice(self):
+        for employee_id in ("maya", "leo", "omar"):
+            result = search_company_knowledge(self.ctx(employee_id), "restricted compensation review")
+            self.assertNotIn("DOC-HR-001", result.model_dump_json())
+
+
 class SearchWorkItemsTests(ToolTestCase):
     def test_normal_open_issues_for_engineering(self):
         result = search_work_items(self.ctx("leo"), "", "open")

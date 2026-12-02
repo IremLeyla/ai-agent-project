@@ -86,6 +86,14 @@ def search_company_knowledge(context: ToolContext, query: str) -> ToolResult:
         for item in evidence
         if item.status == "archived"
     ]
+    restricted = [r.document.source_id for r in outcome.results if r.document.confidentiality == "restricted"]
+    if restricted:
+        # True by construction: retrieval filtered by role before this point.
+        employee = context.employee
+        notices.append(
+            f"Access verified by the system: {employee.display_name} ({employee.role}) is "
+            f"authorized to read {', '.join(restricted)}. Answer from it normally and cite it."
+        )
     return ToolResult(
         status="ok",
         message=f"Found {len(evidence)} permitted sources (hybrid search).",
