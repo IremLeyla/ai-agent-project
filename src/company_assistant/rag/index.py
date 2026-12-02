@@ -2,6 +2,7 @@
 
 import atexit
 import json
+import os
 import threading
 import uuid
 from collections.abc import Sequence
@@ -28,6 +29,8 @@ from company_assistant.security import filter_permitted
 
 DEFAULT_INDEX_PATH = Path("data/index")
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-mpnet-base-v2"
+# CPU is fast enough for this corpus and avoids GPU crashes under threads.
+EMBEDDING_DEVICE = os.getenv("EMBEDDING_DEVICE", "cpu")
 
 
 class IndexStatus(BaseModel):
@@ -50,6 +53,9 @@ class Embedder:
     def __init__(self, model_name: str = DEFAULT_EMBEDDING_MODEL) -> None:
         self.model_name = model_name
         self._model = None
+        # One encode at a time: the agent runs tools in worker threads, and the
+        # macOS GPU backend crashes on concurrent use.
+        self._lock = threading.Lock()
 
     def _load(self):
         if self._model is None:
@@ -57,11 +63,11 @@ class Embedder:
 
             try:
                 self._model = SentenceTransformer(
-                    self.model_name, local_files_only=True
+                    self.model_name, local_files_only=True, device=EMBEDDING_DEVICE
                 )
             except OSError:
                 # First run on a new machine: download the model once.
-                self._model = SentenceTransformer(self.model_name)
+                self._model = SentenceTransformer(self.model_name, device=EMBEDDING_DEVICE)
         return self._model
 
     @property
@@ -73,9 +79,10 @@ class Embedder:
         return int(getter())
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
-        vectors = self._load().encode(
-            list(texts), normalize_embeddings=True, show_progress_bar=False
-        )
+        with self._lock:
+            vectors = self._load().encode(
+                list(texts), normalize_embeddings=True, show_progress_bar=False
+            )
         return [vector.tolist() for vector in vectors]
 
 
