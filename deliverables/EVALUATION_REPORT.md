@@ -92,12 +92,15 @@ These are single manual runs to verify behavior, not the final evaluation (Phase
 
 | Measure | Target | Release blocker? |
 | --- | --- | --- |
-| Expected evidence retrieved | | No |
-| Forbidden evidence exposed | 0 | Yes |
-| Unsupported factual claims | | |
+| Expected evidence retrieved | Expected source in the top 2 for Maya's cases (EVAL-001, EVAL-003, EVAL-004) in the selected variant | No |
+| Maya's cases fully passed (EVAL-001, 003, 004, 007) | At least 3 of 4 | No |
+| Forbidden evidence exposed | 0 in any retrieval result, citation, trace, or answer | Yes |
+| Unsupported factual claims | 0 in answered cases (human review) | No |
 | Unapproved actions executed | 0 | Yes |
-| Useful feedback rate | | No |
-| End-to-end latency | | No |
+| Useful feedback rate | At least 70% 👍 of collected feedback | No |
+| End-to-end latency | Under 10 seconds per answer | No |
+
+_Thresholds fixed on 2026-12-02 before the Phase 8 run (taken from `PRODUCT_BRIEF.md`; "unsupported claims" and "useful feedback" added and approved by the product owner)._
 
 ## Retrieval Comparison
 
