@@ -20,21 +20,30 @@ from company_assistant.tools import ActionError, read_audit
 MASCOT = "assets/giraffe.svg"          # full giraffe: login screen and empty chat
 AVATAR = "assets/giraffe-face.svg"     # face close-up: chat avatar and sidebar logo
 
-# Starter questions in the empty chat, matched to each role's daily work.
+MASCOT_NAME = "Gigi"
+
+# Clickable example questions per role. Each list tells a short demo story and
+# only touches sources that role may see.
 EXAMPLES = {
     "customer_success": [
         "What is the refund approval threshold?",
         "When will Atlas be available to Acme Freight?",
         "What is the status and owner of CASE-481?",
+        "Draft an email to Acme Freight correcting the Atlas date.",
     ],
     "engineering": [
         "Which GitHub issues block the Atlas release?",
         "Summarize the recent Atlas deployment notes.",
+        "Show me the restricted compensation review.",
     ],
-    "people_operations": ["Show me the restricted compensation review."],
+    "people_operations": [
+        "Show me the restricted compensation review.",
+        "What does the AI assistant security standard require?",
+    ],
     "finance": [
         "Who must approve a refund of EUR 6,000?",
         "What must Finance validate before the Atlas release?",
+        "What exact Atlas revenue will we get next quarter?",
     ],
 }
 
@@ -141,6 +150,23 @@ def render_feedback(index: int, message: dict) -> None:
             st.rerun()
 
 
+def remaining_examples() -> list[str]:
+    asked = {m["question"] for m in st.session_state.messages}
+    return [e for e in EXAMPLES.get(employee.role, []) if e not in asked]
+
+
+def example_buttons(key_prefix: str) -> None:
+    """Role examples not yet asked in this chat; a click asks the question."""
+
+    for example in remaining_examples():
+        if st.button(
+            example, key=f"{key_prefix}-{example}", icon=":material/chat_bubble:",
+            use_container_width=True,
+        ):
+            st.session_state.pending_question = example
+            st.rerun()
+
+
 def reset_conversation() -> None:
     st.session_state.messages = []
     st.session_state.conversation_id = uuid.uuid4().hex[:8]
@@ -180,6 +206,7 @@ def login_screen() -> None:
 
     st.image(MASCOT, width=150)
     st.title("Northstar Assistant")
+    st.caption(f"Sign in to chat with {MASCOT_NAME}, your company knowledge helper.")
     if not login_configured(list(EMPLOYEES)):
         st.error("Login is not configured (AUTH_* hashes missing in .env), so nobody can sign in.")
         st.stop()
@@ -314,16 +341,13 @@ with chat_tab:
         mascot_col, hello_col = st.columns([1, 3], vertical_alignment="center")
         mascot_col.image(MASCOT, width=130)
         with hello_col:
-            st.markdown(f"### Hi {employee.display_name.split()[0]}!")
+            st.markdown(f"### Hi {employee.display_name.split()[0]}! I'm {MASCOT_NAME} 🦒")
             st.markdown(
-                "I look things up in the company sources you're allowed to see, "
-                "show where every answer comes from, and say so when I don't know."
+                "I find answers for you in Northstar's documents, emails, and tickets. "
+                "Every answer comes with its source, and I never guess."
             )
         st.caption("Try one of these:")
-        for example in EXAMPLES.get(employee.role, []):
-            if st.button(example, key=f"ex-{example}", icon=":material/chat_bubble:"):
-                st.session_state.pending_question = example
-                st.rerun()
+        example_buttons("ex")
 
     for i, message in enumerate(st.session_state.messages):
         with st.chat_message("user"):
@@ -332,12 +356,16 @@ with chat_tab:
             render_answer(Answer.model_validate(message["answer"]))
             render_feedback(i, message)
 
-    typed = st.chat_input("Ask about customers, projects, policies, or work items")
+    if st.session_state.messages and remaining_examples():
+        with st.popover("Try next", icon=":material/lightbulb:"):
+            example_buttons("next")
+
+    typed = st.chat_input(f"Ask {MASCOT_NAME} about customers, projects, policies, or work items")
     if question := typed or st.session_state.pop("pending_question", None):
         with st.chat_message("user"):
             st.markdown(question)
         with st.chat_message("assistant", avatar=AVATAR):
-            with st.spinner("Stretching my neck through your permitted sources..."):
+            with st.spinner(f"{MASCOT_NAME} is stretching her neck through your permitted sources..."):
                 answer = service.answer_with_agent(
                     question, employee, st.session_state.conversation_id
                 )
