@@ -11,6 +11,7 @@ import streamlit as st
 from streamlit import config as st_config
 
 from company_assistant import service
+from company_assistant.auth import login_configured, seconds_locked, verify_login
 from company_assistant.api import EMPLOYEES
 from company_assistant.history import saved_at_label
 from company_assistant.models import Answer
@@ -141,6 +142,49 @@ def delete_conversation(conversation_id: str) -> None:
         reset_conversation()
 
 
+def rename_conversation(conversation_id: str) -> None:
+    title = st.session_state.get(f"title-{conversation_id}", "")
+    service.rename_saved_conversation(employee, conversation_id, title)
+
+
+def log_out() -> None:
+    # Clear everything: the next person starts with no identity and no chat.
+    for key in list(st.session_state.keys()):
+        if key not in ("theme", "applied_theme"):
+            del st.session_state[key]
+
+
+def login_screen() -> None:
+    """Identity comes from a password check, never from a free profile choice."""
+
+    st.title("🧭 Northstar Assistant")
+    if not login_configured(list(EMPLOYEES)):
+        st.error("Login is not configured (AUTH_* hashes missing in .env), so nobody can sign in.")
+        st.stop()
+    with st.form("login"):
+        st.subheader("Sign in")
+        employee_id = st.selectbox(
+            "Employee (fictional)", list(EMPLOYEES),
+            format_func=lambda key: EMPLOYEES[key].display_name,
+        )
+        password = st.text_input("Demo password", type="password")
+        submitted = st.form_submit_button("Sign in", type="primary")
+    if submitted:
+        if (employee := verify_login(employee_id, password, EMPLOYEES)) is not None:
+            st.session_state.employee_id = employee.employee_id
+            reset_conversation()
+            st.rerun()
+        elif wait := seconds_locked(employee_id):
+            st.error(f"Too many failed attempts. Try again in {wait} s.")
+        else:
+            st.error("Wrong employee or password.")  # never say which one was wrong
+    st.caption(
+        "Prototype login standing in for company single sign-on. Each person sees only "
+        "what their role allows; switching person means signing out."
+    )
+    st.stop()
+
+
 def delete_all_conversations() -> None:
     service.delete_all_saved_conversations(employee)
     reset_conversation()
@@ -152,20 +196,18 @@ st.set_page_config(page_title="Northstar Assistant", page_icon="🧭", layout="c
 
 if "conversation_id" not in st.session_state:
     reset_conversation()
+if "feedback_sent" not in st.session_state:
     st.session_state.feedback_sent = {}
+
+if st.session_state.get("employee_id") not in EMPLOYEES:
+    login_screen()
+employee = EMPLOYEES[st.session_state.employee_id]
 
 with st.sidebar:
     st.header("🧭 Northstar Assistant")
-    employee_id = st.selectbox(
-        "Signed in as (fictional profile)",
-        options=list(EMPLOYEES),
-        format_func=lambda key: f"{EMPLOYEES[key].display_name} ({EMPLOYEES[key].role})",
-    )
-    if st.session_state.get("employee_id") != employee_id:
-        # A different person never inherits the previous conversation.
-        st.session_state.employee_id = employee_id
-        reset_conversation()
-    employee = EMPLOYEES[employee_id]
+    who, out = st.columns([3, 2])
+    who.markdown(f"**{employee.display_name}**  \n{employee.role.replace('_', ' ')}")
+    out.button("Sign out", on_click=log_out, use_container_width=True)
 
     st.button("➕ New conversation", on_click=reset_conversation, use_container_width=True)
 
@@ -175,7 +217,7 @@ with st.sidebar:
         st.caption("Your conversations will appear here.")
     for convo in past[:10]:
         current = convo.conversation_id == st.session_state.conversation_id
-        open_col, delete_col = st.columns([5, 1])
+        open_col, edit_col, delete_col = st.columns([6, 1, 1])
         open_col.button(
             f"{'▸ ' if current else ''}{convo.title}",
             key=f"open-{convo.conversation_id}",
@@ -183,6 +225,14 @@ with st.sidebar:
             on_click=open_conversation, args=(convo.conversation_id,),
             use_container_width=True, type="primary" if current else "secondary",
         )
+        with edit_col.popover("✏️", help="Rename"):
+            st.text_input(
+                "New name", convo.title, max_chars=60, key=f"title-{convo.conversation_id}"
+            )
+            st.button(
+                "Save name", key=f"ren-{convo.conversation_id}",
+                on_click=rename_conversation, args=(convo.conversation_id,),
+            )
         delete_col.button(
             "🗑", key=f"del-{convo.conversation_id}", help="Delete this conversation",
             on_click=delete_conversation, args=(convo.conversation_id,),

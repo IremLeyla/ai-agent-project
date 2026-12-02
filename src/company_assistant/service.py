@@ -112,6 +112,10 @@ def load_saved_conversation(
     return saved.load_conversation(employee, conversation_id, CONVERSATIONS_PATH)
 
 
+def rename_saved_conversation(employee: EmployeeContext, conversation_id: str, title: str) -> None:
+    saved.rename_conversation(employee, conversation_id, title, CONVERSATIONS_PATH)
+
+
 def delete_saved_conversation(employee: EmployeeContext, conversation_id: str) -> None:
     saved.delete_conversation(employee, conversation_id, CONVERSATIONS_PATH)
     _conversations.pop(f"{employee.employee_id}:{conversation_id}", None)

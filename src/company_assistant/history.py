@@ -19,7 +19,52 @@ from company_assistant.models import Answer, EmployeeContext
 
 CONVERSATIONS_PATH = Path("data/conversations")
 MAX_SAVED = 30
+MAX_TITLE = 60
 CONVERSATION_ID = re.compile(r"^[a-f0-9]{8}$")
+
+# Topic icons, checked in order; the first match wins. No model is called.
+TOPICS = [
+    (re.compile(r"salar|compensation|\bhr\b|performance review", re.I), "🔒"),
+    (re.compile(r"refund|credit|reimburse", re.I), "💶"),
+    (re.compile(r"revenue|invoice|financ|budget", re.I), "📊"),
+    (re.compile(r"github|issue|bug|pull request|work item", re.I), "🐙"),
+    (re.compile(r"atlas|release|migration|rollout|deploy", re.I), "🚀"),
+    (re.compile(r"polic|rule|handbook", re.I), "📘"),
+]
+FILLER = re.compile(
+    r"^(hi|hello|hey|please|can you|could you|would you|tell me|show me|give me|"
+    r"i need|i want|what is|what's|what are|when will|when is|when does|who is|"
+    r"who owns|how do i|how does|how much|what|which|is|are|do|does|the|a|an)\b[\s,]*",
+    re.I,
+)
+CASE_ID = re.compile(r"\bCASE-\d{1,6}\b", re.I)
+TRAILING = re.compile(r"\s+(of|for|to|in|on|about|with|and)$", re.I)
+
+
+def _shorten(title: str) -> str:
+    return title if len(title) <= MAX_TITLE else title[: MAX_TITLE - 1].rstrip() + "…"
+
+
+def make_title(question: str, answer: Answer) -> str:
+    """A short, recognizable headline from the question and what the agent did."""
+
+    if answer.action_proposal:
+        subject = str(answer.action_proposal.payload.get("subject", "")).strip()
+        return _shorten(f"✉️ Draft: {subject}")
+    text = " ".join(question.split()).rstrip("?!. ")
+    if re.match(r"when (will|is|does)\b", text, re.I):
+        text = re.sub(r"\bbe\s+", "", text, count=1)  # "when will Atlas be available"
+    while (stripped := FILLER.sub("", text, count=1)) != text:
+        text = stripped
+    text = text[:1].upper() + text[1:] if text else "Conversation"
+    case = CASE_ID.search(question)
+    if case:
+        icon = "🎫"
+        rest = TRAILING.sub("", CASE_ID.sub("", text).strip(" ,.-"))
+        text = f"{case.group(0).upper()}: {rest}" if rest else case.group(0).upper()
+    else:
+        icon = next((icon for pattern, icon in TOPICS if pattern.search(question)), "💬")
+    return _shorten(f"{icon} {TRAILING.sub('', text)}")
 
 
 class SavedMessage(BaseModel):
@@ -31,6 +76,7 @@ class SavedConversation(BaseModel):
     conversation_id: str
     employee_id: str
     title: str
+    title_custom: bool = False  # True once the employee renamed it
     created_at: datetime
     updated_at: datetime
     messages: list[SavedMessage] = Field(default_factory=list)
@@ -60,10 +106,13 @@ def save_message(
     conversation = load_conversation(employee, conversation_id, root) or SavedConversation(
         conversation_id=conversation_id,
         employee_id=employee.employee_id,
-        title=" ".join(question.split())[:60],
+        title=make_title(question, answer),
         created_at=now,
         updated_at=now,
     )
+    # A draft created later in the chat is the most recognizable topic.
+    if answer.action_proposal and not conversation.title_custom:
+        conversation.title = make_title(question, answer)
     conversation.messages.append(SavedMessage(question=question, answer=answer))
     conversation.updated_at = now
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,6 +150,21 @@ def list_conversations(
         if conversation.employee_id == employee.employee_id:
             conversations.append(conversation)
     return sorted(conversations, key=lambda c: c.updated_at, reverse=True)
+
+
+def rename_conversation(
+    employee: EmployeeContext, conversation_id: str, title: str, root: Path = CONVERSATIONS_PATH
+) -> SavedConversation | None:
+    conversation = load_conversation(employee, conversation_id, root)
+    title = " ".join(title.split())[:MAX_TITLE]
+    if conversation is None or not title:
+        return None
+    conversation.title = title
+    conversation.title_custom = True
+    _file(employee, conversation_id, root).write_text(
+        conversation.model_dump_json(indent=2), encoding="utf-8"
+    )
+    return conversation
 
 
 def delete_conversation(

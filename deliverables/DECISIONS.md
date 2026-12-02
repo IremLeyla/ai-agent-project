@@ -148,3 +148,17 @@ Record meaningful product and architecture decisions, not every small edit.
   - Theme presets (Lavender default, Pink, Mint, Butter yellow, Light, Dark) apply to the whole local app, not per person.
 - **Consequences or follow-up:** Saved conversations add stored customer data, which a real deployment would need to cover with a retention policy and encryption. Old saved answers are not re-filtered if permissions change later (listed as a residual risk).
 - **Status:** Accepted
+
+### Decision: Demo login instead of a free profile switch; automatic chat headlines; no uploads yet
+
+- **Phase:** 7 – Product experience
+- **Context:** While testing, the product owner noticed that anyone could switch from Maya to Priya in the sidebar and read HR documents: the role filter was correct, but identity could be chosen freely. Saved conversations were also hard to tell apart, and document upload was considered.
+- **Options considered:** For identity: a labeled profile switcher (accepted as a residual risk) vs. a demo login. For headlines: automatic rule-based, automatic plus rename, or AI-generated (costs free-tier quota). For uploads: build now vs. list as a next step.
+- **Coding-agent contribution:** Built `src/company_assistant/auth.py` (salted scrypt hashes in `.env`, constant-time comparison, server-side lockout after 5 failures, default deny), the Streamlit login screen and sign-out, automatic headlines in `history.py` (topic icon plus a shortened question; an email draft retitles the chat with its subject unless renamed), the rename option, and 7 tests.
+- **Evidence reviewed:** 82 automated tests pass, including: Maya's password does not sign in Priya, a missing hash denies login, the lockout also blocks the right password, the hash never contains the password. Headless app check: login, wrong-profile refusal, headline "💶 Refund approval threshold", and sign-out back to the login screen.
+- **Decision and owner:** Owner: product owner.
+  - Streamlit requires a demo login; changing person means signing out. Demo passwords are shared with the team outside the repository; only hashes are stored, in `.env`.
+  - Chat headlines are created automatically without a model (for example "✉️ Draft: Correction: Atlas Billing Migration Target Date", "🎫 CASE-481: Status and owner") and can be renamed.
+  - Document upload is not built: every uploaded file would need an owner, allowed roles, a stable ID, and injection checks before indexing. It is listed as a next step.
+- **Consequences or follow-up:** The API still trusts `employee_id` (residual risk); a deployment would use company single sign-on for both interfaces.
+- **Status:** Accepted

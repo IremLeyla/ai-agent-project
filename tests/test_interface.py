@@ -157,7 +157,7 @@ class SavedConversationTests(unittest.TestCase):
         maya = EMPLOYEES["maya"]
         self.history.save_message(maya, "bbbbbbbb", "First question", self.answer, self.root)
         stored = self.history.save_message(maya, "bbbbbbbb", "Follow-up", self.answer, self.root)
-        self.assertEqual(stored.title, "First question")
+        self.assertEqual(stored.title, "💬 First question")
         self.assertEqual(len(stored.messages), 2)
 
     def test_delete_one_and_all(self):
@@ -175,6 +175,40 @@ class SavedConversationTests(unittest.TestCase):
         kept = self.history.list_conversations(maya, self.root)
         self.assertEqual(len(kept), self.history.MAX_SAVED)
         self.assertNotIn("00000000", {c.conversation_id for c in kept})
+
+    def test_headlines_are_recognizable(self):
+        from company_assistant.models import ActionProposal
+
+        cases = {
+            "What is the refund approval threshold?": "💶 Refund approval threshold",
+            "What is the status and owner of CASE-481?": "🎫 CASE-481: Status and owner",
+            "Show me the compensation review": "🔒 Compensation review",
+        }
+        for question, expected in cases.items():
+            self.assertEqual(self.history.make_title(question, self.answer), expected)
+        draft = Answer(status="answered", text="x", action_proposal=ActionProposal(
+            proposal_id="ACT-1", action_type="send_customer_email", destination="d",
+            payload={"subject": "Correction: Atlas date"}, requested_by="maya",
+        ))
+        self.assertEqual(self.history.make_title("Draft it", draft), "✉️ Draft: Correction: Atlas date")
+
+    def test_later_draft_retitles_unless_renamed(self):
+        from company_assistant.models import ActionProposal
+
+        maya = EMPLOYEES["maya"]
+        draft = Answer(status="answered", text="x", action_proposal=ActionProposal(
+            proposal_id="ACT-1", action_type="send_customer_email", destination="d",
+            payload={"subject": "Correction"}, requested_by="maya",
+        ))
+        self.history.save_message(maya, "dddddddd", "When is Atlas?", self.answer, self.root)
+        self.assertEqual(
+            self.history.save_message(maya, "dddddddd", "Draft it", draft, self.root).title,
+            "✉️ Draft: Correction",
+        )
+        self.history.rename_conversation(maya, "dddddddd", "  Acme   follow-up ", self.root)
+        stored = self.history.save_message(maya, "dddddddd", "Draft again", draft, self.root)
+        self.assertEqual(stored.title, "Acme follow-up")
+        self.assertIsNone(self.history.rename_conversation(EMPLOYEES["leo"], "dddddddd", "x", self.root))
 
     def test_path_tricks_are_rejected(self):
         with self.assertRaises(ValueError):
