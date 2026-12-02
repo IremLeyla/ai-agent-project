@@ -224,6 +224,18 @@ def finalize_answer(
             "give it with confidence.\n\n" + text
         )
         trace.append("Downgraded to insufficient_evidence: no valid citations")
+    # The case database is the only authority for a case's current status. If it
+    # failed, older messages must not be presented as the current status (EVAL-008).
+    if status == "answered" and any(
+        r["tool"] == "get_support_case" and r.get("status") == "error" for r in results
+    ):
+        status = "insufficient_evidence"
+        text = (
+            "The support-case database is unavailable, so the current case status "
+            "cannot be confirmed. Older messages below may be out of date.\n\n" + text
+        )
+        warnings.append("The support-case database was unavailable; the case record could not be checked.")
+        trace.append("Downgraded to insufficient_evidence: support-case database unavailable")
 
     # Keep answers traceable even when the model forgets inline citations.
     if allowed and not any(f"[{sid}]" in text for sid in allowed):

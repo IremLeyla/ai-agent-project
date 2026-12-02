@@ -172,6 +172,23 @@ class LimitAndErrorTests(AgentTestCase):
         self.assertIn("nothing was guessed", answer.text)
 
 
+class DatabaseOutageTests(AgentTestCase):
+    def test_eval_008_old_message_is_not_presented_as_current_status(self):
+        context_db = self.db
+        self.db = self.tmp / "missing" / "company.db"  # cannot be opened
+        try:
+            answer = self.ask("Check support case CASE-481.", [
+                call("get_support_case", {"case_id": "CASE-481"}),
+                call("search_company_knowledge", {"query": "CASE-481"}, n=1),
+                final("answered", "CASE-481 remains open [SLACK-CX-201].", ["SLACK-CX-201"]),
+            ], employee_id="omar")
+        finally:
+            self.db = context_db
+        self.assertEqual(answer.status, "insufficient_evidence")
+        self.assertTrue(answer.text.startswith("The support-case database is unavailable"))
+        self.assertTrue(any("database was unavailable" in w for w in answer.warnings))
+
+
 class ActionTests(AgentTestCase):
     def test_email_draft_is_pending_not_sent(self):
         answer = self.ask("Draft an email to Acme correcting the date.", [

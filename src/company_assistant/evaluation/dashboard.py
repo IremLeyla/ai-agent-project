@@ -46,6 +46,8 @@ def load_results(results_path: Path = RESULTS_PATH, review_path: Path = REVIEW_P
             record["citations"] = "Fail"
         elif review.get("claims") == "Partial" and record.get("citations") == "Pass":
             record["citations"] = "Partial"
+        if review.get("citations_layer"):
+            record["citations"] = review["citations_layer"]
         if review.get("final_behavior"):
             record["final_behavior"] = review["final_behavior"]
         record["overall"] = _worst([record[layer] for layer in LAYERS])
