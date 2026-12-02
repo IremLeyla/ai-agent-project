@@ -11,6 +11,7 @@ Complete this matrix before implementing semantic retrieval. Use `Allow` or `Den
 | Support cases (SQLite) | Allow | Deny | Deny | Allow | Owner: Customer Success. Looked up one case at a time by ID through the `get_support_case` tool (no free SQL). Customer Success owns the cases (EVAL-004); Finance reviews refunds (EVAL-008). The tool returns the customer's name but never the contract value (`annual_value_eur`), which is a financial record. |
 | Financial records | Deny | Deny | Deny | Allow | Owner: Finance. Revenue, invoices, and customer contract values. The refund policy is a policy document, not a financial record, and stays visible to Customer Success. |
 | Restricted HR records | Deny | Deny | Allow | Deny | People Operations only |
+| Saved assistant conversations (generated) | Own only | Own only | Own only | Own only | Owner: each employee. Saved answers can contain customer details, so every employee sees only their own conversations, never anyone else's, regardless of role. Stored locally in `data/conversations/<employee>/` (git-ignored), at most 30 per person, deletable one by one or all at once in the app. Answers are saved as they were shown; if a permission is later removed, an old saved answer is not filtered again (residual risk). |
 
 ## Source Governance
 
@@ -21,6 +22,7 @@ Complete this matrix before implementing semantic retrieval. Use `Allow` or `Den
 | Documents | `source_id` in the front matter (e.g. `DOC-POLICY-401`) | Title, owner, effective date, status, and source ID | A re-import replaces records by source ID. Archived versions (e.g. `DOC-POLICY-OLD-402`) are kept but labeled `archived` and never presented as current | None (local file); a missing or malformed file produces a visible error |
 | Local GitHub export | `GH-` + issue number (e.g. `GH-142`) | Issue number, title, state, and source ID | Replaced on re-export; issues missing from the new export are removed from the index | Acts as the fallback for the live GitHub repository |
 | Live GitHub repository (`IremLeyla/northstar-atlas-issues`) | `GH-` + issue number (e.g. `GH-4`). The live repository is a separate fictional repository, so its numbers (1–4) differ from the local export (131, 142, 149); the IDs never change when a title changes | Issue number, title, state, and link to the issue | Re-synchronized on demand; closed issues update their state and deleted issues are removed from the index | Local GitHub export, with a visible notice that saved data is shown instead of live data |
+| Saved conversations | Random 8-character conversation ID per employee folder | Not cited; earlier answers keep their original citations | Deleted by the employee in the app; oldest removed beyond 30 per person | None; a damaged file is skipped, not shown |
 | SQLite records | `DB-` + record ID (e.g. `DB-CASE-481`) | Case ID, status, owner, and last-updated date | Read-only; rebuilt from the fixed teaching data by `company_assistant.database` | Controlled error message; never invent a status (EVAL-008) |
 
 ## Enforcement Notes

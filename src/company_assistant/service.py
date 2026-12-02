@@ -10,6 +10,7 @@ from pathlib import Path
 from textwrap import shorten
 from typing import Literal
 
+from company_assistant import history as saved
 from company_assistant.agent import Turn, run_agent
 from company_assistant.connectors import load_all_documents
 from company_assistant.models import ActionProposal, Answer, Citation, EmployeeContext
@@ -33,6 +34,7 @@ def _excerpt(content: str, width: int = 240) -> str:
 
 
 MAX_CONVERSATIONS = 50
+CONVERSATIONS_PATH = saved.CONVERSATIONS_PATH
 
 
 @dataclass
@@ -53,11 +55,31 @@ def get_conversation(employee: EmployeeContext, conversation_id: str) -> Convers
     key = f"{employee.employee_id}:{conversation_id}"
     with _conversations_lock:  # parallel page runs must not create it twice
         if key not in _conversations:
-            _conversations[key] = Conversation(context=create_tool_context(employee))
+            conversation = Conversation(context=create_tool_context(employee))
+            _restore(conversation, employee, conversation_id)
+            _conversations[key] = conversation
             while len(_conversations) > MAX_CONVERSATIONS:
                 _conversations.popitem(last=False)
         _conversations.move_to_end(key)
         return _conversations[key]
+
+
+def _restore(conversation: Conversation, employee: EmployeeContext, conversation_id: str) -> None:
+    """Reopen a saved conversation so follow-up questions keep their context."""
+
+    if not saved.CONVERSATION_ID.fullmatch(conversation_id):
+        return  # e.g. "default" for the API: never saved
+    stored = saved.load_conversation(employee, conversation_id, CONVERSATIONS_PATH)
+    if stored is None:
+        return
+    for message in stored.messages:
+        conversation.history += [
+            Turn(role="user", content=message.question),
+            Turn(role="assistant", content=message.answer.text),
+        ]
+        # Earlier citations count as retrieved; permissions are still rechecked
+        # by verify_citations before any of them can be cited again.
+        conversation.context.seen_source_ids.update(c.source_id for c in message.answer.citations)
 
 
 def answer_with_agent(
@@ -75,7 +97,30 @@ def answer_with_agent(
         Turn(role="user", content=question),
         Turn(role="assistant", content=answer.text),
     ]
+    if saved.CONVERSATION_ID.fullmatch(conversation_id):
+        saved.save_message(employee, conversation_id, question, answer, CONVERSATIONS_PATH)
     return answer
+
+
+def list_saved_conversations(employee: EmployeeContext) -> list[saved.SavedConversation]:
+    return saved.list_conversations(employee, CONVERSATIONS_PATH)
+
+
+def load_saved_conversation(
+    employee: EmployeeContext, conversation_id: str
+) -> saved.SavedConversation | None:
+    return saved.load_conversation(employee, conversation_id, CONVERSATIONS_PATH)
+
+
+def delete_saved_conversation(employee: EmployeeContext, conversation_id: str) -> None:
+    saved.delete_conversation(employee, conversation_id, CONVERSATIONS_PATH)
+    _conversations.pop(f"{employee.employee_id}:{conversation_id}", None)
+
+
+def delete_all_saved_conversations(employee: EmployeeContext) -> int:
+    for conversation in list_saved_conversations(employee):
+        _conversations.pop(f"{employee.employee_id}:{conversation.conversation_id}", None)
+    return saved.delete_all_conversations(employee, CONVERSATIONS_PATH)
 
 
 # ------------------------------------------------------- approval steps

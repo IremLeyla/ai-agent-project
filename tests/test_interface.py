@@ -8,6 +8,7 @@ import os
 import shutil
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -133,6 +134,81 @@ class FeedbackTests(InterfaceTestCase):
             "answer": {"status": "answered", "text": "a"},
         })
         self.assertEqual(response.status_code, 422)
+
+
+class SavedConversationTests(unittest.TestCase):
+    def setUp(self):
+        from company_assistant import history
+
+        self.history = history
+        self.root = Path(tempfile.mkdtemp())
+        self.answer = Answer(status="answered", text="CASE-481 is open [DB-CASE-481].")
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_each_person_sees_only_their_own(self):
+        self.history.save_message(EMPLOYEES["maya"], "aaaaaaaa", "Status of CASE-481?", self.answer, self.root)
+        self.assertEqual(len(self.history.list_conversations(EMPLOYEES["maya"], self.root)), 1)
+        self.assertEqual(self.history.list_conversations(EMPLOYEES["leo"], self.root), [])
+        self.assertIsNone(self.history.load_conversation(EMPLOYEES["leo"], "aaaaaaaa", self.root))
+
+    def test_follow_up_appends_and_title_is_first_question(self):
+        maya = EMPLOYEES["maya"]
+        self.history.save_message(maya, "bbbbbbbb", "First question", self.answer, self.root)
+        stored = self.history.save_message(maya, "bbbbbbbb", "Follow-up", self.answer, self.root)
+        self.assertEqual(stored.title, "First question")
+        self.assertEqual(len(stored.messages), 2)
+
+    def test_delete_one_and_all(self):
+        maya = EMPLOYEES["maya"]
+        for cid in ("11111111", "22222222", "33333333"):
+            self.history.save_message(maya, cid, "q", self.answer, self.root)
+        self.assertTrue(self.history.delete_conversation(maya, "11111111", self.root))
+        self.assertEqual(self.history.delete_all_conversations(maya, self.root), 2)
+        self.assertEqual(self.history.list_conversations(maya, self.root), [])
+
+    def test_only_the_newest_are_kept(self):
+        maya = EMPLOYEES["maya"]
+        for i in range(self.history.MAX_SAVED + 3):
+            self.history.save_message(maya, f"{i:08x}", f"q{i}", self.answer, self.root)
+        kept = self.history.list_conversations(maya, self.root)
+        self.assertEqual(len(kept), self.history.MAX_SAVED)
+        self.assertNotIn("00000000", {c.conversation_id for c in kept})
+
+    def test_path_tricks_are_rejected(self):
+        with self.assertRaises(ValueError):
+            self.history.load_conversation(EMPLOYEES["maya"], "../leo/aaaaaaaa", self.root)
+
+
+class ResumeConversationTests(InterfaceTestCase):
+    def test_reopened_conversation_restores_history_and_sources(self):
+        from company_assistant import history
+
+        root = self.actions / "conversations"
+        maya = EMPLOYEES["maya"]
+        answer = Answer(status="answered", text="Open [DB-CASE-481].", citations=[{
+            "source_id": "DB-CASE-481", "title": "CASE-481", "source_type": "database",
+            "source_path": "data/database/company.db",
+        }])
+        history.save_message(maya, "cccccccc", "Status of CASE-481?", answer, root)
+        original = service.CONVERSATIONS_PATH
+        service.CONVERSATIONS_PATH = root
+        try:
+            service._conversations.pop("maya:cccccccc", None)
+            with unittest.mock.patch.object(
+                service, "create_tool_context",
+                return_value=ToolContext(
+                    employee=maya, documents=self.documents,
+                    github_status=GitHubSourceStatus(mode="local", issue_count=3),
+                    index=self.index, database_path=self.db, actions_path=self.actions,
+                ),
+            ):
+                conversation = service.get_conversation(maya, "cccccccc")
+        finally:
+            service.CONVERSATIONS_PATH = original
+        self.assertEqual([t.role for t in conversation.history], ["user", "assistant"])
+        self.assertIn("DB-CASE-481", conversation.context.seen_source_ids)
 
 
 if __name__ == "__main__":

@@ -8,9 +8,11 @@ answer can never approve its own action.
 import uuid
 
 import streamlit as st
+from streamlit import config as st_config
 
 from company_assistant import service
 from company_assistant.api import EMPLOYEES
+from company_assistant.history import saved_at_label
 from company_assistant.models import Answer
 from company_assistant.tools import ActionError, read_audit
 
@@ -21,6 +23,36 @@ STATUS_BADGES = {
     "forbidden": ("Not available to you", "red"),
     "error": ("Error", "red"),
 }
+
+
+# Theme presets. Streamlit sends the theme with every page run, so changing
+# these options and rerunning switches the look. In this local prototype the
+# choice applies to the whole app (all browser tabs), not per person.
+THEMES = {
+    "Lavender": {"base": "light", "primaryColor": "#8B6FD6", "backgroundColor": "#FFFFFF",
+                 "secondaryBackgroundColor": "#F1ECFB", "textColor": "#251E33",
+                 "borderColor": "#D9CEF3"},
+    "Pink": {"base": "light", "primaryColor": "#D6457A", "backgroundColor": "#FFFFFF",
+             "secondaryBackgroundColor": "#FCE8F0", "textColor": "#2B1A23",
+             "borderColor": "#F3C4D6"},
+    "Mint": {"base": "light", "primaryColor": "#2E9E7A", "backgroundColor": "#FFFFFF",
+             "secondaryBackgroundColor": "#E6F6EF", "textColor": "#17302A",
+             "borderColor": "#BFE5D5"},
+    "Butter yellow": {"base": "light", "primaryColor": "#C9921A", "backgroundColor": "#FFFEF8",
+                      "secondaryBackgroundColor": "#FFF6D6", "textColor": "#2E2715",
+                      "borderColor": "#F1DF9F"},
+    "Light": {"base": "light", "primaryColor": "#3B6FD8", "backgroundColor": "#FFFFFF",
+              "secondaryBackgroundColor": "#F0F2F6", "textColor": "#1F2430",
+              "borderColor": "#DADDE3"},
+    "Dark": {"base": "dark", "primaryColor": "#B39DFF", "backgroundColor": "#14121A",
+             "secondaryBackgroundColor": "#231F2E", "textColor": "#ECE8F5",
+             "borderColor": "#3A3448"},
+}
+
+
+def apply_theme(name: str) -> None:
+    for option, value in THEMES[name].items():
+        st_config.set_option(f"theme.{option}", value)
 
 
 # ------------------------------------------------------------------ helpers
@@ -92,6 +124,29 @@ def reset_conversation() -> None:
     st.session_state.conversation_id = uuid.uuid4().hex[:8]
 
 
+def open_conversation(conversation_id: str) -> None:
+    stored = service.load_saved_conversation(employee, conversation_id)
+    if stored is None:
+        return
+    st.session_state.conversation_id = conversation_id
+    st.session_state.messages = [
+        {"question": m.question, "answer": m.answer.model_dump(mode="json")}
+        for m in stored.messages
+    ]
+
+
+def delete_conversation(conversation_id: str) -> None:
+    service.delete_saved_conversation(employee, conversation_id)
+    if st.session_state.conversation_id == conversation_id:
+        reset_conversation()
+
+
+def delete_all_conversations() -> None:
+    service.delete_all_saved_conversations(employee)
+    reset_conversation()
+    st.session_state.confirm_delete_all = False
+
+
 # ------------------------------------------------------------------- layout
 st.set_page_config(page_title="Northstar Assistant", page_icon="🧭", layout="centered")
 
@@ -112,12 +167,39 @@ with st.sidebar:
         reset_conversation()
     employee = EMPLOYEES[employee_id]
 
-    mode = st.radio(
-        "Answer mode",
-        ["Agent", "Baseline"],
-        captions=["Tool-using agent with citations", "Keyword search only, no AI model"],
-    )
-    st.button("New conversation", on_click=reset_conversation, use_container_width=True)
+    st.button("➕ New conversation", on_click=reset_conversation, use_container_width=True)
+
+    st.subheader("Past conversations")
+    past = service.list_saved_conversations(employee)
+    if not past:
+        st.caption("Your conversations will appear here.")
+    for convo in past[:10]:
+        current = convo.conversation_id == st.session_state.conversation_id
+        open_col, delete_col = st.columns([5, 1])
+        open_col.button(
+            f"{'▸ ' if current else ''}{convo.title}",
+            key=f"open-{convo.conversation_id}",
+            help=f"Last used {saved_at_label(convo.updated_at)} · {len(convo.messages)} question(s)",
+            on_click=open_conversation, args=(convo.conversation_id,),
+            use_container_width=True, type="primary" if current else "secondary",
+        )
+        delete_col.button(
+            "🗑", key=f"del-{convo.conversation_id}", help="Delete this conversation",
+            on_click=delete_conversation, args=(convo.conversation_id,),
+        )
+    if past:
+        if not st.session_state.get("confirm_delete_all"):
+            if st.button("Delete all my conversations", use_container_width=True):
+                st.session_state.confirm_delete_all = True
+                st.rerun()
+        else:
+            st.warning(f"Delete all {len(past)} saved conversations? This cannot be undone.")
+            yes, no = st.columns(2)
+            yes.button("Yes, delete", on_click=delete_all_conversations, type="primary")
+            if no.button("Cancel"):
+                st.session_state.confirm_delete_all = False
+                st.rerun()
+        st.caption("Saved only on this computer, visible only to you. Up to 30 are kept.")
 
     st.divider()
     st.subheader("Data status")
@@ -141,6 +223,13 @@ with st.sidebar:
     st.caption(f"Model: {info['model']}")
     st.caption("Free model tier: about one agent question per minute.")
 
+    st.divider()
+    theme = st.selectbox("🎨 Theme", list(THEMES), key="theme")
+    if st.session_state.get("applied_theme") != theme:
+        apply_theme(theme)
+        st.session_state.applied_theme = theme
+        st.rerun()
+
 chat_tab, approvals_tab = st.tabs(["💬 Chat", "✉️ Approvals"])
 
 # --------------------------------------------------------------------- chat
@@ -157,13 +246,10 @@ with chat_tab:
         with st.chat_message("user"):
             st.markdown(question)
         with st.chat_message("assistant"):
-            if mode == "Agent":
-                with st.spinner("Searching permitted sources and checking citations..."):
-                    answer = service.answer_with_agent(
-                        question, employee, st.session_state.conversation_id
-                    )
-            else:
-                answer = service.answer_with_baseline(question, employee)
+            with st.spinner("Searching permitted sources and checking citations..."):
+                answer = service.answer_with_agent(
+                    question, employee, st.session_state.conversation_id
+                )
         st.session_state.messages.append(
             {"question": question, "answer": answer.model_dump(mode="json")}
         )

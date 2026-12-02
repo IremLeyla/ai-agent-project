@@ -133,3 +133,18 @@ Record meaningful product and architecture decisions, not every small edit.
   - Switching profile starts a new conversation, so one person never inherits another person's context.
 - **Consequences or follow-up:** In the prototype the employee is chosen from a list; a real deployment needs single sign-on so identity cannot be picked. Feedback reasons feed the Phase 8 failure analysis.
 - **Status:** Accepted
+
+### Decision: Save conversations per person; hide the baseline; theme choice
+
+- **Phase:** 7 – Product experience
+- **Context:** In the first click-through, the chat disappeared after a page refresh or profile switch, and the "Agent / Baseline" switch confused the product owner: Maya would never want the baseline.
+- **Options considered:** (1) no saving (safest), (2) keep the chat in memory until the app restarts, (3) save to disk per person with a past-conversations list. For the baseline: keep the switch vs. hide it from the interface.
+- **Coding-agent contribution:** Built `src/company_assistant/history.py` (save, list, load, delete one, delete all; ID validation against path tricks; employee check on every file), conversation resume in `service.py` (history and earlier citations restored; permissions still rechecked), the sidebar list with delete buttons and a confirmation for "delete all", six theme presets, and 7 tests.
+- **Evidence reviewed:** 75 automated tests pass: Leo cannot list or open Maya's conversations, only the newest 30 are kept, `../` IDs are rejected, a reopened conversation restores its history. Headless app check: open, theme switch to Dark, and delete all work.
+- **Decision and owner:** Owner: product owner (option 3 chosen for convenience).
+  - Conversations are saved per person in `data/conversations/` (git-ignored) and are only ever visible to their owner; the access matrix lists them as a generated record class.
+  - The person can delete one or all conversations; at most 30 are kept.
+  - The baseline stays available for evaluation and through the API (`mode: "baseline"`), but is hidden from Maya's interface.
+  - Theme presets (Lavender default, Pink, Mint, Butter yellow, Light, Dark) apply to the whole local app, not per person.
+- **Consequences or follow-up:** Saved conversations add stored customer data, which a real deployment would need to cover with a retention policy and encryption. Old saved answers are not re-filtered if permissions change later (listed as a residual risk).
+- **Status:** Accepted

@@ -43,3 +43,6 @@ Thumbs.db
 
 # Personal study notes (keep local)
 notes.md
+
+# Saved conversations (contain customer details; stay local)
+data/conversations/
