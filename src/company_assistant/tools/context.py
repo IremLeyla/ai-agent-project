@@ -5,7 +5,7 @@ from pathlib import Path
 
 from company_assistant.connectors import GitHubSourceStatus, load_company_sources
 from company_assistant.database import DATABASE_PATH
-from company_assistant.models import CompanyDocument, EmployeeContext
+from company_assistant.models import CompanyDocument, EmployeeContext, RetrievalMode
 from company_assistant.rag.index import SemanticIndex
 from company_assistant.rag.service import get_default_index
 
@@ -26,6 +26,8 @@ class ToolContext:
     index: SemanticIndex
     database_path: Path = DATABASE_PATH
     actions_path: Path = ACTIONS_PATH
+    # Hybrid is the evaluated default; other modes exist for the Phase 8 comparison.
+    retrieval_mode: RetrievalMode = "hybrid"
     # Source IDs returned by tools in this conversation, for citation checks.
     seen_source_ids: set[str] = field(default_factory=set)
 

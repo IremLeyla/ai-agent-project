@@ -70,7 +70,7 @@ def search_company_knowledge(context: ToolContext, query: str) -> ToolResult:
     documents = [d for d in context.documents if d.source_type != "github"]
     try:
         outcome = retrieve(
-            query, context.employee, "hybrid", documents, context.index, MAX_RESULTS
+            query, context.employee, context.retrieval_mode, documents, context.index, MAX_RESULTS
         )
     except Exception as error:  # noqa: BLE001 - report, never crash the agent
         return ToolResult(
@@ -96,7 +96,7 @@ def search_company_knowledge(context: ToolContext, query: str) -> ToolResult:
         )
     return ToolResult(
         status="ok",
-        message=f"Found {len(evidence)} permitted sources (hybrid search).",
+        message=f"Found {len(evidence)} permitted sources ({context.retrieval_mode} search).",
         evidence=evidence,
         notices=notices,
     )
@@ -133,7 +133,7 @@ def search_work_items(
     if query.strip():
         try:
             outcome = retrieve(
-                query, context.employee, "hybrid", issues, context.index, MAX_RESULTS
+                query, context.employee, context.retrieval_mode, issues, context.index, MAX_RESULTS
             )
         except Exception as error:  # noqa: BLE001
             return ToolResult(

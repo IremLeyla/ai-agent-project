@@ -150,7 +150,7 @@ def finalize_answer(
         return Answer(
             status="error",
             text="The assistant could not finish this answer within its limits. Please rephrase or ask a narrower question.",
-            retrieval_mode="hybrid",
+            retrieval_mode=context.retrieval_mode,
             trace=[*trace, "No final answer: model or tool-call limit reached"],
             latency_ms=latency_ms,
         )
@@ -234,7 +234,7 @@ def finalize_answer(
     return Answer(
         status=status,
         text=text.strip(),
-        retrieval_mode="hybrid",
+        retrieval_mode=context.retrieval_mode,
         citations=[_citation(context, sid, results) for sid in allowed],
         trace=trace,
         action_proposal=proposal,
@@ -283,15 +283,16 @@ def run_agent(
                     [],
                     latency_ms=round((time.perf_counter() - start) * 1000),
                 )
-            reason = (
-                "the free model quota is exhausted for this minute"
-                if type(error).__name__ == "RateLimitError"
-                else "the model is unavailable"
-            )
+            if type(error).__name__ != "RateLimitError":
+                reason = "the model is unavailable"
+            elif "per day" in str(error).lower():
+                reason = "the free daily model quota is exhausted"
+            else:
+                reason = "the free model quota is exhausted for this minute"
             return Answer(
                 status="error",
                 text=f"No answer was generated because {reason}. Nothing was guessed. Please try again shortly.",
-                retrieval_mode="hybrid",
+                retrieval_mode=context.retrieval_mode,
                 trace=[*notes, f"Model error: {type(error).__name__}"],
                 latency_ms=round((time.perf_counter() - start) * 1000),
             )
