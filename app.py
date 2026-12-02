@@ -161,7 +161,7 @@ def example_buttons(key_prefix: str) -> None:
     for example in remaining_examples():
         if st.button(
             example, key=f"{key_prefix}-{example}", icon=":material/chat_bubble:",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state.pending_question = example
             st.rerun()
@@ -257,9 +257,9 @@ with st.sidebar:
     st.header("Northstar Assistant")
     who, out = st.columns([3, 2])
     who.markdown(f"**{employee.display_name}**  \n{employee.role.replace('_', ' ')}")
-    out.button("Sign out", on_click=log_out, use_container_width=True)
+    out.button("Sign out", on_click=log_out, width="stretch")
 
-    st.button("➕ New conversation", on_click=reset_conversation, use_container_width=True)
+    st.button("➕ New conversation", on_click=reset_conversation, width="stretch")
 
     st.subheader("Past conversations")
     past = service.list_saved_conversations(employee)
@@ -273,7 +273,7 @@ with st.sidebar:
             key=f"open-{convo.conversation_id}",
             help=f"Last used {saved_at_label(convo.updated_at)} · {len(convo.messages)} question(s)",
             on_click=open_conversation, args=(convo.conversation_id,),
-            use_container_width=True, type="primary" if current else "secondary",
+            width="stretch", type="primary" if current else "secondary",
         )
         with menu_col.popover("", icon=":material/more_vert:", help="Rename or delete"):
             st.text_input(
@@ -282,16 +282,16 @@ with st.sidebar:
             st.button(
                 "Save name", key=f"ren-{convo.conversation_id}", icon=":material/edit:",
                 on_click=rename_conversation, args=(convo.conversation_id,),
-                use_container_width=True,
+                width="stretch",
             )
             st.button(
                 "Delete conversation", key=f"del-{convo.conversation_id}",
                 icon=":material/delete:", on_click=delete_conversation,
-                args=(convo.conversation_id,), use_container_width=True,
+                args=(convo.conversation_id,), width="stretch",
             )
     if past:
         if not st.session_state.get("confirm_delete_all"):
-            if st.button("Delete all my conversations", use_container_width=True):
+            if st.button("Delete all my conversations", width="stretch"):
                 st.session_state.confirm_delete_all = True
                 st.rerun()
         else:
@@ -332,7 +332,7 @@ with st.sidebar:
         st.session_state.applied_theme = theme
         st.rerun()
 
-chat_tab, approvals_tab = st.tabs(["💬 Chat", "✉️ Approvals"])
+chat_tab, approvals_tab, evaluation_tab = st.tabs(["💬 Chat", "✉️ Approvals", "📊 Evaluation"])
 
 # --------------------------------------------------------------------- chat
 with chat_tab:
@@ -441,3 +441,10 @@ with approvals_tab:
                  for r in reversed(audit)],
                 hide_index=True,
             )
+
+# --------------------------------------------------------------- evaluation
+with evaluation_tab:
+    # Fictional evaluation cases and scores only; no private conversations.
+    from company_assistant.evaluation import dashboard
+
+    dashboard.render()
