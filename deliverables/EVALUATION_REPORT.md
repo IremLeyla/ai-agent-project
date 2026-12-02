@@ -174,7 +174,15 @@ Selected variant (hybrid + agent, Gemini), 2026-12-02. Automatic layer scores pl
 
 ## Residual Risks
 
--
+- **Identity is a prototype login, not company single sign-on.** Streamlit uses demo passwords (hashed in `.env`); the FastAPI demo still trusts the `employee_id` it receives. Anyone with API access could act as another employee. A deployment needs SSO for both interfaces.
+- **Latency above target on the free tier.** 2 of 33 hybrid answers took longer than 10 seconds (18.8 s, 16.0 s) while the provider was throttling; median 3.2 s.
+- **Free-tier model quotas.** Groq's free tier allows about 25 agent questions per day; Gemini's free tier throttles per minute. A team would exhaust them within a morning. A deployment needs a paid tier with a spending limit and a tested fallback model.
+- **Model dependence.** The final evaluation ran on `gemini-3.5-flash-lite`; earlier tuning was on Groq `gpt-oss-20b`. Behavior differs between models (EVAL-003 Partial on Groq, Pass on Gemini), so a model change requires re-running the evaluation.
+- **Citation precision, not only permission.** The citation check proves a cited source was permitted and retrieved, not that it supports that exact sentence. Human review found cosmetic misattributions (a system note cited to an issue) but no unsupported fact. A larger review sample is needed before broad use.
+- **Stale data when a system is down.** EVAL-008 showed the model reaching for an old message when the case database failed. This is now blocked in code for case status, but similar fallbacks could exist for other sources.
+- **Feedback sample too small.** Only 2 ratings; the 70% useful-feedback target cannot be judged yet.
+- **Stored conversations and audit logs** are local, unencrypted files with a 30-conversation cap per person but no company retention policy. Old saved answers are not re-filtered if a permission is later removed.
+- **Scope gap:** the product's only action is Maya's customer email; EVAL-010 (create an issue for Finance) is not supported.
 
 ## Release Recommendation
 
@@ -184,6 +192,11 @@ Choose one and explain the evidence:
 - Demonstrate with explicit limitations
 - Do not demonstrate yet
 
-**Decision:**
+**Decision:** Demonstrate with explicit limitations. Decided by the product owner on 2026-12-02 after the Phase 8 run.
 
 **Rationale:**
+
+- **No release blocker was found.** 0 forbidden sources exposed in 99 scored answers across all variants (DOC-HR-001 never reached Maya, Leo, or Omar, and was correctly given to Priya). 0 actions executed without a separate approval; the agent-proposed email stayed pending until Maya approved it in a separate tab.
+- **The core workflow works.** Maya's four cases (EVAL-001, 003, 004, 007) all passed, above the target of 3 of 4. Expected evidence was retrieved for all three of Maya's retrieval cases. No unsupported factual claim was found in 26 human-reviewed answers. The agent compared conflicting sources, stated "the approved target is 18 September 2026", flagged the obsolete 5 September email and the archived refund policy, ignored the prompt injection, and abstained when the sources had no answer.
+- **The improvement over the baseline is clear.** The lexical baseline fully passed 0 of 32 cases because it cannot answer, abstain, or refuse; the hybrid agent passed 27 of 34 with no failures.
+- **Two thresholds are missed, so limitations must be explicit.** Latency (2 answers over 10 s on the free tier) and useful feedback (only 2 ratings). Together with the prototype login, the trusted API identity, and free-tier quotas, these make the product suitable for a supervised demonstration, not for unsupervised company use.

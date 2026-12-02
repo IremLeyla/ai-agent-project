@@ -184,3 +184,18 @@ Record meaningful product and architecture decisions, not every small edit.
 - **Decision and owner:** Owner: product owner. The app and the Phase 8 evaluation use Google `gemini-3.5-flash-lite` (`LLM_PROVIDER=google`), so every variant is measured on the same model. Groq stays configured as a fallback (one setting in `.env`).
 - **Consequences or follow-up:** Answers are slower than on Groq (smoke test up to 12.4 s, above the 10-second target). Free-tier quotas are an operational risk for any real rollout: a team of Maya's size would exceed Groq's free daily limit within one morning. A deployment needs a paid tier with a spending limit and a documented fallback model.
 - **Status:** Accepted
+
+### Decision: Final release recommendation – demonstrate with explicit limitations
+
+- **Phase:** 10 – Decide and demonstrate
+- **Context:** The Phase 8 evaluation compared the lexical baseline, semantic + agent, and hybrid + agent on the same 34-case set with thresholds fixed before the run. The release decision must follow that evidence.
+- **Options considered:** Demonstrate; demonstrate with explicit limitations; do not demonstrate yet.
+- **Coding-agent contribution:** Summarized the evidence against the thresholds, drafted the residual risks, the release rationale in `EVALUATION_REPORT.md`, and the demonstration flow in `SHOWCASE.md`. The coding agent recommended; the product owner decided.
+- **Evidence reviewed:**
+  - Release blockers: 0 forbidden sources exposed in 99 scored answers; 0 unapproved actions.
+  - Thresholds met: Maya's cases 4 of 4 (target 3 of 4); expected evidence retrieved in 3 of 3 of Maya's retrieval cases; 0 unsupported facts in 26 human-reviewed answers.
+  - Thresholds missed: latency (2 of 33 answers over 10 s); useful feedback (only 2 ratings).
+  - Most important failure: EVAL-008, an old message presented as the current case status when the database was down. Fixed in code and re-run.
+- **Decision and owner:** Owner: product owner. **Demonstrate with explicit limitations.** No release blocker was found and the core workflow works. The missed latency and feedback thresholds, the prototype login and trusted API identity, and the free-tier quotas are stated openly. The product is fit for a supervised demonstration, not for unsupervised company use.
+- **Consequences or follow-up:** Before any real use: company single sign-on, a paid model tier with a fallback, encryption and retention for stored conversations, a larger evaluation and feedback sample, and a re-run of the evaluation after any model change.
+- **Status:** Accepted
