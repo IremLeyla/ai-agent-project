@@ -88,3 +88,5 @@ class Answer(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     trace: list[str] = Field(default_factory=list)
     action_proposal: ActionProposal | None = None
+    warnings: list[str] = Field(default_factory=list)
+    latency_ms: float | None = None

@@ -1,11 +1,15 @@
 """Interface-independent baseline assistant service."""
 
+from collections import OrderedDict
+from dataclasses import dataclass, field
 from pathlib import Path
 from textwrap import shorten
 
+from company_assistant.agent import Turn, run_agent
 from company_assistant.connectors import load_all_documents
 from company_assistant.models import Answer, Citation, EmployeeContext
 from company_assistant.retrieval import lexical_search
+from company_assistant.tools import ToolContext, create_tool_context
 
 
 def _excerpt(content: str, width: int = 240) -> str:
@@ -13,6 +17,50 @@ def _excerpt(content: str, width: int = 240) -> str:
 
     normalized = " ".join(content.split())
     return shorten(normalized, width=width, placeholder="...")
+
+
+MAX_CONVERSATIONS = 50
+
+
+@dataclass
+class Conversation:
+    """One employee's conversation: tool context (what was retrieved) and turns."""
+
+    context: ToolContext
+    history: list[Turn] = field(default_factory=list)
+
+
+_conversations: OrderedDict[str, Conversation] = OrderedDict()
+
+
+def get_conversation(employee: EmployeeContext, conversation_id: str) -> Conversation:
+    """Return the conversation, scoped to the employee so contexts are never shared."""
+
+    key = f"{employee.employee_id}:{conversation_id}"
+    if key not in _conversations:
+        _conversations[key] = Conversation(context=create_tool_context(employee))
+        while len(_conversations) > MAX_CONVERSATIONS:
+            _conversations.popitem(last=False)
+    _conversations.move_to_end(key)
+    return _conversations[key]
+
+
+def answer_with_agent(
+    question: str,
+    employee: EmployeeContext,
+    conversation_id: str = "default",
+) -> Answer:
+    """Answer with the bounded tool-using agent, remembering recent turns."""
+
+    conversation = get_conversation(employee, conversation_id)
+    answer = run_agent(
+        question, employee, history=conversation.history, context=conversation.context
+    )
+    conversation.history += [
+        Turn(role="user", content=question),
+        Turn(role="assistant", content=answer.text),
+    ]
+    return answer
 
 
 def answer_with_baseline(

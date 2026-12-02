@@ -102,3 +102,19 @@ Record meaningful product and architecture decisions, not every small edit.
   - The customer email can only go to external addresses that already appear in customer emails the employee may see, must cite permitted sources, and is executed (simulated, local outbox) only after the requesting employee approves it in a separate interface step. Approve, edit, and reject are not agent tools.
 - **Consequences or follow-up:** Phase 6 connects these tools to one LangChain agent with Groq; Phase 7 adds the approval buttons to Streamlit and an approval endpoint to FastAPI. `compare_sources` detects differing dates and EUR amounts mechanically; deciding which statement is correct remains the agent's job, guided by the authority rule.
 - **Status:** Accepted
+
+### Decision: One bounded agent with code-enforced checks after the model
+
+- **Phase:** 6 – Tools and agent
+- **Context:** The agent must use tools, cite evidence, abstain when evidence is missing, ignore injected instructions, and never execute actions. The free Groq model (`openai/gpt-oss-20b`) is small and does not follow every instruction reliably.
+- **Options considered:** Relying on the system prompt alone vs. enforcing key rules in code after the model; plain-text answers vs. a structured `AgentAnswer` (status, answer, citations, warnings); automatic retries vs. controlled errors.
+- **Coding-agent contribution:** Built `src/company_assistant/agent/` (`create_agent`, prompt, `ToolCallLimitMiddleware` at 6 calls, `ModelCallLimitMiddleware` at 10, `ToolStrategy(AgentAnswer)`), post-model checks, conversation memory in `service.answer_with_agent`, 10 scripted-model tests, and live smoke tests.
+- **Evidence reviewed:** Phase 6 smoke-test table in `EVALUATION_REPORT.md`; 60 automated tests pass.
+- **Decision and owner:** Owner: project team. The prompt guides behavior; code enforces it:
+  - every citation must be permitted and returned by a tool in the conversation, otherwise it is removed; an "answered" status without valid citations is downgraded to `insufficient_evidence`;
+  - archived sources and sources containing instruction-like text ("ignore previous instructions", "system override") are flagged as warnings by code;
+  - a missing inline citation gets a "Sources:" line; a draft email's verified sources become the answer's citations;
+  - rate limits and provider errors return a controlled error; a twice-unparseable model output becomes `insufficient_evidence`, never a guess;
+  - `reasoning_effort=low` because it kept the model in the tool-call format and reduced token use.
+- **Consequences or follow-up:** About one question per minute on the free tier; evaluation must pace requests. Watch for misattributed citations (a fact cited to the wrong source) in Phase 8, since the citation check verifies permission and retrieval, not sentence-level support.
+- **Status:** Accepted

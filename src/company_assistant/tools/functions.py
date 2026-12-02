@@ -19,7 +19,7 @@ from company_assistant.tools.context import ToolContext
 ToolStatus = Literal["ok", "empty", "denied", "not_found", "invalid", "error"]
 CASE_ID_PATTERN = re.compile(r"^CASE-\d{1,6}$")
 SUPPORT_CASE_ROLES = {"customer_success", "finance"}
-EXCERPT_CHARS = 800
+EXCERPT_CHARS = 500
 MAX_RESULTS = 5
 MAX_COMPARE = 8
 
