@@ -77,6 +77,7 @@ class ActionProposal(BaseModel):
     payload: dict[str, str | int | float | bool | None]
     requested_by: str
     status: ActionStatus = "pending_approval"
+    created_at: datetime | None = None
 
 
 class Answer(BaseModel):

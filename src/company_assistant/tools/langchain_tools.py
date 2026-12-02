@@ -20,7 +20,7 @@ def build_tools(context: ToolContext) -> list[BaseTool]:
         release briefs) that the current employee may see. Use for customer
         commitments, refund rules, release dates, and company policy. Returns
         evidence with source IDs; archived sources are flagged."""
-        return functions.search_company_knowledge(context, query).model_dump(exclude_none=True)
+        return functions.search_company_knowledge(context, query).model_dump(mode="json", exclude_none=True)
 
     @tool
     def search_work_items(
@@ -30,14 +30,14 @@ def build_tools(context: ToolContext) -> list[BaseTool]:
         see. Use for questions about open or closed issues, blockers, and
         engineering tasks. Leave query empty to list issues. Says whether the
         data is live or a saved local copy."""
-        return functions.search_work_items(context, query, state).model_dump(exclude_none=True)
+        return functions.search_work_items(context, query, state).model_dump(mode="json", exclude_none=True)
 
     @tool
     def get_support_case(case_id: str) -> dict:
         """Look up one customer support case by its ID, e.g. CASE-481. Returns
         status, owner, severity, customer name, and last update. Use only when
         a case ID is known."""
-        return functions.lookup_support_case(context, case_id).model_dump(exclude_none=True)
+        return functions.lookup_support_case(context, case_id).model_dump(mode="json", exclude_none=True)
 
     @tool
     def compare_sources(source_ids: list[str]) -> dict:
@@ -45,7 +45,7 @@ def build_tools(context: ToolContext) -> list[BaseTool]:
         policies or an old and a new date. Orders them by authority and date and
         flags archived sources and differing dates or EUR amounts. Use before
         answering whenever evidence disagrees or may be outdated."""
-        return functions.compare_sources(context, source_ids).model_dump(exclude_none=True)
+        return functions.compare_sources(context, source_ids).model_dump(mode="json", exclude_none=True)
 
     @tool
     def propose_customer_email(
@@ -57,7 +57,7 @@ def build_tools(context: ToolContext) -> list[BaseTool]:
         customer addresses are allowed, and the draft must cite its sources."""
         return actions.propose_customer_email(
             context, to, subject, body, cited_source_ids
-        ).model_dump(exclude_none=True)
+        ).model_dump(mode="json", exclude_none=True)
 
     return [
         search_company_knowledge,

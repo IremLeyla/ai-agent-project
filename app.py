@@ -178,11 +178,22 @@ with approvals_tab:
     proposals = service.pending_and_recent_actions(employee)
     if not proposals:
         st.info("No drafts yet. Ask the assistant in the chat to draft a customer email.")
+    latest_pending = next(
+        (p.proposal_id for p in proposals if p.status == "pending_approval"), None
+    )
     for proposal in proposals:
         pid = proposal.proposal_id
         with st.container(border=True):
-            st.markdown(f"**{pid}** to `{proposal.destination}`")
-            st.caption(f"Sources: {proposal.payload.get('cited_source_ids')}")
+            title, tag = st.columns([4, 1])
+            title.markdown(f"**{pid}** to `{proposal.destination}`")
+            if pid == latest_pending:
+                with tag:
+                    st.badge("latest", icon="✨", color="violet")
+            created = (
+                proposal.created_at.astimezone().strftime("%d %b %Y, %H:%M")
+                if proposal.created_at else "unknown time"
+            )
+            st.caption(f"Created {created} · Sources: {proposal.payload.get('cited_source_ids')}")
             if proposal.status != "pending_approval":
                 color = {"executed": "green", "rejected": "gray"}.get(proposal.status, "red")
                 st.badge(proposal.status, color=color)

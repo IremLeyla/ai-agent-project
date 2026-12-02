@@ -143,6 +143,7 @@ def propose_customer_email(
             "cited_source_ids": ", ".join(cited),
         },
         requested_by=context.employee.employee_id,
+        created_at=datetime.now(UTC),
     )
     try:
         _save(context.actions_path, proposal)
@@ -155,7 +156,7 @@ def propose_customer_email(
             f"Draft {proposal.proposal_id} is pending approval. It has NOT been sent. "
             "The employee must review and approve it separately."
         ),
-        data={"proposal": proposal.model_dump()},
+        data={"proposal": proposal.model_dump(mode="json")},
     )
 
 
@@ -251,6 +252,14 @@ def list_proposals(root: Path, employee_id: str) -> list[ActionProposal]:
     folder = root / "proposals"
     if not folder.exists():
         return []
-    files = sorted(folder.glob("ACT-*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-    proposals = [ActionProposal.model_validate_json(p.read_text(encoding="utf-8")) for p in files]
-    return [p for p in proposals if p.requested_by == employee_id]
+    proposals = []
+    for file in folder.glob("ACT-*.json"):
+        proposal = ActionProposal.model_validate_json(file.read_text(encoding="utf-8"))
+        if proposal.created_at is None:  # drafts saved before timestamps existed
+            stat = file.stat()
+            born = getattr(stat, "st_birthtime", stat.st_ctime)  # macOS keeps the creation time
+            proposal.created_at = datetime.fromtimestamp(born, UTC)
+        if proposal.requested_by == employee_id:
+            proposals.append(proposal)
+    # Newest first by creation time, so editing or rejecting never reorders the list.
+    return sorted(proposals, key=lambda p: p.created_at, reverse=True)

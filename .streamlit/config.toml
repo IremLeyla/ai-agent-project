@@ -1,0 +1,8 @@
+# Visual theme for the Streamlit app. Change the colors here; no code change needed.
+[theme]
+base = "light"
+primaryColor = "#D6457A"              # buttons, chat accents, selected options
+backgroundColor = "#FFFFFF"           # main page
+secondaryBackgroundColor = "#FCE8F0"  # sidebar, inputs, expanders
+textColor = "#2B1A23"
+borderColor = "#F3C4D6"
