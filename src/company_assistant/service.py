@@ -2,6 +2,7 @@
 
 import json
 import os
+import threading
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -43,18 +44,20 @@ class Conversation:
 
 
 _conversations: OrderedDict[str, Conversation] = OrderedDict()
+_conversations_lock = threading.Lock()
 
 
 def get_conversation(employee: EmployeeContext, conversation_id: str) -> Conversation:
     """Return the conversation, scoped to the employee so contexts are never shared."""
 
     key = f"{employee.employee_id}:{conversation_id}"
-    if key not in _conversations:
-        _conversations[key] = Conversation(context=create_tool_context(employee))
-        while len(_conversations) > MAX_CONVERSATIONS:
-            _conversations.popitem(last=False)
-    _conversations.move_to_end(key)
-    return _conversations[key]
+    with _conversations_lock:  # parallel page runs must not create it twice
+        if key not in _conversations:
+            _conversations[key] = Conversation(context=create_tool_context(employee))
+            while len(_conversations) > MAX_CONVERSATIONS:
+                _conversations.popitem(last=False)
+        _conversations.move_to_end(key)
+        return _conversations[key]
 
 
 def answer_with_agent(

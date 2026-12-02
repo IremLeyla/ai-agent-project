@@ -1,5 +1,6 @@
 """One retrieval entry point for lexical, semantic, and hybrid modes."""
 
+import threading
 import time
 from collections.abc import Iterable
 from functools import lru_cache
@@ -149,6 +150,9 @@ def recheck_citations(
     return CitationCheck(allowed=allowed, removed=removed)
 
 
+_index_lock = threading.Lock()
+
+
 @lru_cache(maxsize=1)
 def _default_index(path: str) -> SemanticIndex:
     return SemanticIndex(Path(path), strategy=DEFAULT_STRATEGY)
@@ -160,6 +164,7 @@ def get_default_index(
 ) -> SemanticIndex:
     """Return the shared on-disk index, synchronizing it with the sources."""
 
-    index = _default_index(str(path))
-    index.sync(documents if documents is not None else load_all_documents())
+    with _index_lock:  # one thread at a time creates and synchronizes the index
+        index = _default_index(str(path))
+        index.sync(documents if documents is not None else load_all_documents())
     return index

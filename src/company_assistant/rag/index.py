@@ -2,6 +2,7 @@
 
 import atexit
 import json
+import threading
 import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -85,14 +86,24 @@ def get_embedder(model_name: str = DEFAULT_EMBEDDING_MODEL) -> Embedder:
     return Embedder(model_name)
 
 
-@lru_cache(maxsize=4)
-def _local_client(path: str) -> QdrantClient:
-    """Qdrant local mode locks its folder, so share one client per path."""
+_clients: dict[str, QdrantClient] = {}
+_clients_lock = threading.Lock()
 
-    Path(path).mkdir(parents=True, exist_ok=True)
-    client = QdrantClient(path=path)
-    atexit.register(client.close)  # close cleanly instead of during shutdown
-    return client
+
+def _local_client(path: str) -> QdrantClient:
+    """Qdrant local mode locks its folder, so share one client per path.
+
+    The lock matters in Streamlit and FastAPI, where several requests run in
+    parallel threads: without it, two threads could both open the folder.
+    """
+
+    with _clients_lock:
+        if path not in _clients:
+            Path(path).mkdir(parents=True, exist_ok=True)
+            client = QdrantClient(path=path)
+            atexit.register(client.close)  # close cleanly instead of during shutdown
+            _clients[path] = client
+        return _clients[path]
 
 
 def _point_id(chunk_id: str) -> str:

@@ -175,3 +175,21 @@ class DuplicateIdTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConcurrentAccessTests(unittest.TestCase):
+    def test_parallel_threads_share_one_local_client(self):
+        """Streamlit runs page visits in parallel threads; none may lock out another."""
+
+        from concurrent.futures import ThreadPoolExecutor
+
+        from company_assistant.rag.index import _local_client
+
+        folder = tempfile.mkdtemp()
+        try:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                clients = list(pool.map(lambda _: _local_client(folder), range(8)))
+            self.assertEqual(len({id(c) for c in clients}), 1)
+        finally:
+            clients[0].close()
+            shutil.rmtree(folder, ignore_errors=True)
