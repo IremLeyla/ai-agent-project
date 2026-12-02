@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Giraffe mascot">
+  <style>
+    .sway { transform-origin: 60px 120px; animation: sway 3.2s ease-in-out infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+    @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
+    .ear-l { transform-box: fill-box; transform-origin: 100% 50%; animation: wiggle-l 3.2s ease-in-out infinite; }
+    .ear-r { transform-box: fill-box; transform-origin: 0% 50%; animation: wiggle-r 3.2s ease-in-out infinite; }
+    @keyframes wiggle-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+    @keyframes wiggle-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { .sway, .eye, .ear-l, .ear-r { animation: none; } }
+  </style>
+  <g class="sway">
+    <!-- neck with spots -->
+    <rect x="48" y="60" width="24" height="64" rx="11" fill="#F4B860" stroke="#5A3A1E" stroke-width="2.5"/>
+    <ellipse cx="55" cy="82" rx="4.5" ry="3.5" fill="#C9803A"/>
+    <ellipse cx="66" cy="96" rx="5" ry="4" fill="#C9803A"/>
+    <ellipse cx="55" cy="110" rx="4" ry="3.5" fill="#C9803A"/>
+    <!-- horns -->
+    <line x1="51" y1="28" x2="47" y2="13" stroke="#5A3A1E" stroke-width="4" stroke-linecap="round"/>
+    <line x1="69" y1="28" x2="73" y2="13" stroke="#5A3A1E" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="47" cy="12" r="4.5" fill="#C9803A" stroke="#5A3A1E" stroke-width="2"/>
+    <circle cx="73" cy="12" r="4.5" fill="#C9803A" stroke="#5A3A1E" stroke-width="2"/>
+    <!-- ears -->
+    <g class="ear-l">
+      <ellipse cx="31" cy="36" rx="10" ry="5" fill="#F4B860" stroke="#5A3A1E" stroke-width="2.5"/>
+      <ellipse cx="31" cy="36" rx="5.5" ry="2.2" fill="#F6A5B8"/>
+    </g>
+    <g class="ear-r">
+      <ellipse cx="89" cy="36" rx="10" ry="5" fill="#F4B860" stroke="#5A3A1E" stroke-width="2.5"/>
+      <ellipse cx="89" cy="36" rx="5.5" ry="2.2" fill="#F6A5B8"/>
+    </g>
+    <!-- head -->
+    <ellipse cx="60" cy="43" rx="23" ry="21" fill="#F4B860" stroke="#5A3A1E" stroke-width="2.5"/>
+    <ellipse cx="71" cy="29" rx="5" ry="3.5" fill="#C9803A"/>
+    <ellipse cx="47" cy="31" rx="3" ry="2.2" fill="#C9803A"/>
+    <!-- snout -->
+    <ellipse cx="60" cy="57" rx="17" ry="11" fill="#FBE3B8" stroke="#5A3A1E" stroke-width="2.5"/>
+    <circle cx="54" cy="55" r="1.8" fill="#5A3A1E"/>
+    <circle cx="66" cy="55" r="1.8" fill="#5A3A1E"/>
+    <path d="M54 61 Q60 66 66 61" fill="none" stroke="#5A3A1E" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- eyes and cheeks -->
+    <ellipse class="eye" cx="50" cy="41" rx="3.6" ry="4.6" fill="#2B1A23"/>
+    <ellipse class="eye" cx="70" cy="41" rx="3.6" ry="4.6" fill="#2B1A23"/>
+    <circle cx="51.2" cy="39.4" r="1.2" fill="#FFFFFF"/>
+    <circle cx="71.2" cy="39.4" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="41" cy="50" rx="4.5" ry="3" fill="#F6A5B8" opacity="0.85"/>
+    <ellipse cx="79" cy="50" rx="4.5" ry="3" fill="#F6A5B8" opacity="0.85"/>
+  </g>
+</svg>

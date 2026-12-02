@@ -17,6 +17,27 @@ from company_assistant.history import saved_at_label
 from company_assistant.models import Answer
 from company_assistant.tools import ActionError, read_audit
 
+MASCOT = "assets/giraffe.svg"          # full giraffe: login screen and empty chat
+AVATAR = "assets/giraffe-face.svg"     # face close-up: chat avatar and sidebar logo
+
+# Starter questions in the empty chat, matched to each role's daily work.
+EXAMPLES = {
+    "customer_success": [
+        "What is the refund approval threshold?",
+        "When will Atlas be available to Acme Freight?",
+        "What is the status and owner of CASE-481?",
+    ],
+    "engineering": [
+        "Which GitHub issues block the Atlas release?",
+        "Summarize the recent Atlas deployment notes.",
+    ],
+    "people_operations": ["Show me the restricted compensation review."],
+    "finance": [
+        "Who must approve a refund of EUR 6,000?",
+        "What must Finance validate before the Atlas release?",
+    ],
+}
+
 STATUS_BADGES = {
     "answered": ("Answered", "green"),
     "evidence_found": ("Evidence found (baseline)", "green"),
@@ -157,7 +178,8 @@ def log_out() -> None:
 def login_screen() -> None:
     """Identity comes from a password check, never from a free profile choice."""
 
-    st.title("🧭 Northstar Assistant")
+    st.image(MASCOT, width=150)
+    st.title("Northstar Assistant")
     if not login_configured(list(EMPLOYEES)):
         st.error("Login is not configured (AUTH_* hashes missing in .env), so nobody can sign in.")
         st.stop()
@@ -192,7 +214,7 @@ def delete_all_conversations() -> None:
 
 
 # ------------------------------------------------------------------- layout
-st.set_page_config(page_title="Northstar Assistant", page_icon="🧭", layout="centered")
+st.set_page_config(page_title="Northstar Assistant", page_icon=AVATAR, layout="centered")
 
 if "conversation_id" not in st.session_state:
     reset_conversation()
@@ -204,7 +226,8 @@ if st.session_state.get("employee_id") not in EMPLOYEES:
 employee = EMPLOYEES[st.session_state.employee_id]
 
 with st.sidebar:
-    st.header("🧭 Northstar Assistant")
+    st.logo(AVATAR, size="large")
+    st.header("Northstar Assistant")
     who, out = st.columns([3, 2])
     who.markdown(f"**{employee.display_name}**  \n{employee.role.replace('_', ' ')}")
     out.button("Sign out", on_click=log_out, use_container_width=True)
@@ -217,7 +240,7 @@ with st.sidebar:
         st.caption("Your conversations will appear here.")
     for convo in past[:10]:
         current = convo.conversation_id == st.session_state.conversation_id
-        open_col, edit_col, delete_col = st.columns([6, 1, 1])
+        open_col, menu_col = st.columns([5, 1], vertical_alignment="center")
         open_col.button(
             f"{'▸ ' if current else ''}{convo.title}",
             key=f"open-{convo.conversation_id}",
@@ -225,18 +248,20 @@ with st.sidebar:
             on_click=open_conversation, args=(convo.conversation_id,),
             use_container_width=True, type="primary" if current else "secondary",
         )
-        with edit_col.popover("✏️", help="Rename"):
+        with menu_col.popover("", icon=":material/more_vert:", help="Rename or delete"):
             st.text_input(
-                "New name", convo.title, max_chars=60, key=f"title-{convo.conversation_id}"
+                "Rename", convo.title, max_chars=60, key=f"title-{convo.conversation_id}"
             )
             st.button(
-                "Save name", key=f"ren-{convo.conversation_id}",
+                "Save name", key=f"ren-{convo.conversation_id}", icon=":material/edit:",
                 on_click=rename_conversation, args=(convo.conversation_id,),
+                use_container_width=True,
             )
-        delete_col.button(
-            "🗑", key=f"del-{convo.conversation_id}", help="Delete this conversation",
-            on_click=delete_conversation, args=(convo.conversation_id,),
-        )
+            st.button(
+                "Delete conversation", key=f"del-{convo.conversation_id}",
+                icon=":material/delete:", on_click=delete_conversation,
+                args=(convo.conversation_id,), use_container_width=True,
+            )
     if past:
         if not st.session_state.get("confirm_delete_all"):
             if st.button("Delete all my conversations", use_container_width=True):
@@ -285,18 +310,34 @@ chat_tab, approvals_tab = st.tabs(["💬 Chat", "✉️ Approvals"])
 # --------------------------------------------------------------------- chat
 with chat_tab:
     st.caption(f"Answers only use sources that **{employee.display_name}** is allowed to see.")
+    if not st.session_state.messages:
+        mascot_col, hello_col = st.columns([1, 3], vertical_alignment="center")
+        mascot_col.image(MASCOT, width=130)
+        with hello_col:
+            st.markdown(f"### Hi {employee.display_name.split()[0]}!")
+            st.markdown(
+                "I look things up in the company sources you're allowed to see, "
+                "show where every answer comes from, and say so when I don't know."
+            )
+        st.caption("Try one of these:")
+        for example in EXAMPLES.get(employee.role, []):
+            if st.button(example, key=f"ex-{example}", icon=":material/chat_bubble:"):
+                st.session_state.pending_question = example
+                st.rerun()
+
     for i, message in enumerate(st.session_state.messages):
         with st.chat_message("user"):
             st.markdown(message["question"])
-        with st.chat_message("assistant"):
+        with st.chat_message("assistant", avatar=AVATAR):
             render_answer(Answer.model_validate(message["answer"]))
             render_feedback(i, message)
 
-    if question := st.chat_input("Ask about customers, projects, policies, or work items"):
+    typed = st.chat_input("Ask about customers, projects, policies, or work items")
+    if question := typed or st.session_state.pop("pending_question", None):
         with st.chat_message("user"):
             st.markdown(question)
-        with st.chat_message("assistant"):
-            with st.spinner("Searching permitted sources and checking citations..."):
+        with st.chat_message("assistant", avatar=AVATAR):
+            with st.spinner("Stretching my neck through your permitted sources..."):
                 answer = service.answer_with_agent(
                     question, employee, st.session_state.conversation_id
                 )
