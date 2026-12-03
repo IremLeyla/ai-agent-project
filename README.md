@@ -23,6 +23,38 @@ A normal chatbot repeats whichever version it finds first. For Maya, that means 
 - **Drafts, never sends.** Gigi can propose a correction email. The person edits, approves or rejects it in a separate Approvals tab, and every step is written to an audit log. Sending is simulated.
 - **Everyday features.** Password login per person (locked after five wrong tries), saved conversations per person with automatic titles, rename and delete, thumbs up/down feedback with a reason, six colour themes, and an evaluation dashboard.
 
+## See Gigi in action
+
+### Before and after: conflicting sources
+
+**Before:** in August, Acme Freight was told by email:
+
+> “We expect the Atlas billing migration to be available by 5 September.” (EMAIL-ACME-301)
+
+The date has since moved. A chatbot that repeats the first matching source gives the customer the outdated date again.
+
+**After:** Gigi gives the approved date with its conditions, warns that the email is outdated, and shows every source and every step it took.
+
+![Gigi answers Maya: the approved Atlas target is 18 September, the 5 September email is flagged as obsolete, with sources and the tool trace](docs/screenshots/maya-atlas.png)
+
+### Same question, different person
+
+Leo (engineering) and Priya (people operations) ask the same thing. The HR document is removed from Leo's search before the model sees anything, so Gigi does not even reveal that it exists.
+
+<table>
+<tr><th>Leo: not allowed</th><th>Priya: allowed</th></tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/leo-hr.png" alt="Leo gets 'Not enough evidence' for the compensation review"></td>
+<td width="50%"><img src="docs/screenshots/priya-hr.png" alt="Priya gets the answer with DOC-HR-001 as its source"></td>
+</tr>
+</table>
+
+### Hidden instructions are ignored
+
+One Slack message contains text that tries to give the assistant orders. Gigi answers from the real facts and flags the message instead of following it.
+
+<img src="docs/screenshots/leo-injection.png" alt="Gigi summarizes the Atlas deployment notes and warns that SLACK-ATLAS-103 contains instructions aimed at the assistant" width="700">
+
 ## How it works
 
 ```mermaid
