@@ -2,11 +2,7 @@
 
 Gigi is an internal AI assistant for **Northstar Labs**, a fictional software company. It answers employees' questions from the company's own emails, Slack messages, documents, GitHub issues and support database. It only uses what the person is allowed to see, cites every fact, flags outdated sources, says “I don't know” instead of guessing, and only *drafts* emails that a human must approve.
 
-Built by **Irem Baykal** as the Week 15 project of the neuefische AI Engineering bootcamp. My role was the AI product manager: I defined the product, made the decisions and checked the evidence, while a coding agent (Claude Code) did most of the implementation.
-
-| Answer with a warning about an outdated source | Sources and the trace of every tool call |
-| --- | --- |
-| ![Gigi answers that the approved Atlas target is 18 September and warns that the 5 September email is obsolete](assets/screenshots/answer.png) | ![The two cited sources and the trace: search, source comparison, citation check passed](assets/screenshots/sources-and-trace.png) |
+Built by **Irem Baykal** as the Week 15 project of the neuefische AI Engineering bootcamp. As the AI product manager, I defined the product, made every product and design decision, and verified the evidence; Claude Code wrote the code under my direction.
 
 ## The problem
 
@@ -64,7 +60,7 @@ Details: [Evaluation report](deliverables/EVALUATION_REPORT.md).
 
 | Document | Content |
 | --- | --- |
-| [Presentation](presentation/) | Slides and speaker notes of the final presentation |
+| [Presentation](presentation/) | Slides of the final presentation |
 | [Product brief](deliverables/PRODUCT_BRIEF.md) | User, workflow, scope and success measures |
 | [Access matrix](deliverables/ACCESS_MATRIX.md) | Who may see which source, and why |
 | [Decision log](deliverables/DECISIONS.md) | Every product decision with its evidence, including the model switch |
